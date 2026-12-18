@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Cổng Thông Tin Xúc Tiến Đầu Tư Thành Phố Cần Thơ Đến Năm 2030 (Đợt 1 &amp; Đợt 2 Năm 2026)</title>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page & Light Blue / Sky Blue Surfaces */
+      --background: #f2f8fd;
+      --surface-container-low: #ffffff;
+      --surface-container: #e4f1fc;
+      --surface-container-high: #d3e8fa;
+
+      /* Ink */
+      --on-surface: #0c233c;
+      --on-surface-variant: #32506d;
+
+      /* Rules & Borders */
+      --outline: #0284c7;
+      --outline-variant: #bae0f7;
+
+      /* Accents - Light Blue / Sky Blue Institutional Palette */
+      --primary: #0369a1;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #075985;
+      --secondary: #0284c7;
+      --tertiary: #0c4a6e;
+      --hero-bg-start: #075985;
+      --hero-bg-end: #0ea5e9;
+      --hero-text: #ffffff;
+      --hero-muted: #e0f2fe;
+      --hero-badge-bg: rgba(255, 255, 255, 0.16);
+      --hero-badge-border: rgba(224, 242, 254, 0.45);
+      --error: #b91c1c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #047857;
+      --warning: #b45309;
+      --focus: #0284c7;
+      --print-bg: #ffffff;
+      --print-ink: #000000;
+      --print-border: #444444;
+
+      /* Data series */
+      --data-1: #0284c7;
+      --data-2: #0369a1;
+      --data-3: #38bdf8;
+      --data-4: #0c4a6e;
+      --data-context: #93c5fd;
+
+      /* Typography - Times New Roman throughout */
+      --font-headline: 'Times New Roman', Times, serif;
+      --font-body: 'Times New Roman', Times, serif;
+      --font-label: 'Times New Roman', Times, serif;
+
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Shape & Rules */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 10px rgba(7, 89, 133, 0.06);
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #081523;
+      --surface-container-low: #0e2034;
+      --surface-container: #132a42;
+      --surface-container-high: #1a3754;
+
+      --on-surface: #eaf4fc;
+      --on-surface-variant: #b3d4ee;
+
+      --outline: #38bdf8;
+      --outline-variant: #1f486d;
+
+      --primary: #38bdf8;
+      --on-primary: #061829;
+      --primary-container: #13395a;
+      --on-primary-container: #bae6fd;
+      --secondary: #7dd3fc;
+      --tertiary: #e0f2fe;
+      --hero-bg-start: #07192c;
+      --hero-bg-end: #0c3559;
+      --hero-text: #f0f9ff;
+      --hero-muted: #bae6fd;
+      --hero-badge-bg: rgba(56, 189, 248, 0.14);
+      --hero-badge-border: rgba(125, 211, 252, 0.4);
+      --error: #f87171;
+      --on-error: #2b0808;
+
+      --positive: #34d399;
+      --warning: #fbbf24;
+      --focus: #7dd3fc;
+      --card-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      background-color: var(--background);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Institutional Navigation Bar */
+    .top-bar {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .top-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--tertiary);
+      font-size: var(--subhead-size);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-link {
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    /* Fullscreen Hero */
+    .hero-section {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--hero-bg-start) 0%, var(--hero-bg-end) 100%);
+      color: var(--hero-text);
+      padding: var(--space-2xl) var(--space-lg);
+      border-bottom: 3px solid var(--outline);
+      overflow: hidden;
+    }
+    .hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--hero-badge-bg);
+      border: 1px solid var(--hero-badge-border);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--hero-text);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--hero-muted);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .hero-cta-primary {
+      background: var(--surface-container-low);
+      color: var(--hero-bg-start);
+      border-color: var(--surface-container-low);
+    }
+    .hero-cta-primary:hover {
+      background: var(--primary-container);
+      color: var(--hero-bg-start);
+    }
+    .hero-cta-outline {
+      background: transparent;
+      color: var(--hero-text);
+      border-color: var(--hero-badge-border);
+    }
+    .hero-cta-outline:hover {
+      background: var(--hero-badge-bg);
+    }
+    .hero-dossier-panel {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-top: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .hero-dossier-panel h2 {
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--tertiary);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .dossier-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dossier-list li {
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+    }
+    .dossier-list strong {
+      color: var(--tertiary);
+      display: block;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Headers (Charter style: ruled header) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-eyebrow {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .section-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    /* Overview KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--tertiary);
+      line-height: 1.15;
+    }
+    .figure-note {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sector Breakdown Chart Panel */
+    .chart-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .chart-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .chart-panel-head h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      color: var(--tertiary);
+    }
+    .sector-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sector-bar-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1.3fr) minmax(0, 2fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .sector-bar-row:hover {
+      background: var(--surface-container);
+    }
+    .sector-bar-row.is-active {
+      background: var(--primary-container);
+      outline: 1px solid var(--outline);
+    }
+    .sector-bar-name {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+    .sector-bar-track {
+      height: 14px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .sector-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: var(--rounded);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .sector-bar-count {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      min-width: 78px;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .filter-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: var(--space-lg);
+    }
+    .field-textarea {
+      min-height: 110px;
+      padding: var(--space-sm);
+      resize: vertical;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--outline);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .filter-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .result-counter {
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .view-switches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    /* Project Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .project-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .card-top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.15rem 0.5rem;
+      font-size: var(--label-size);
+      font-weight: 700;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tag-batch-2 {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--tertiary);
+    }
+    .project-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .project-location {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .project-block {
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      white-space: pre-line;
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .project-block-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+    .project-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    /* Detailed Legal & Specs Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--card-shadow);
+    }
+    table.legal-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+    }
+    .legal-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--outline);
+      vertical-align: bottom;
+    }
+    .legal-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+    .legal-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .legal-table tbody tr.is-saved {
+      background: var(--primary-container);
+    }
+    .col-stt { width: 70px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .col-name { width: 20%; font-weight: 700; color: var(--tertiary); }
+    .col-loc { width: 14%; }
+    .col-scope { width: 24%; }
+    .col-legal { width: 26%; }
+    .col-note { width: 16%; }
+
+    /* Timeline */
+    .timeline-list {
+      position: relative;
+      display: grid;
+      gap: var(--space-md);
+      padding-left: var(--space-lg);
+      border-left: 3px solid var(--outline);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 9px);
+      top: 1.2rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--background);
+    }
+    .timeline-date {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+    .timeline-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--tertiary);
+    }
+
+    /* Policy & Governance Grid */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .policy-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .policy-card h3 {
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--tertiary);
+      font-size: var(--subhead-size);
+    }
+    .policy-card ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Map & Photo Gallery Placeholders */
+    .media-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .placeholder-frame {
+      background: var(--surface-container-low);
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      min-height: 360px;
+    }
+    .map-canvas-mock {
+      flex: 1;
+      min-height: 260px;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .gallery-slot {
+      background: var(--surface-container);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      min-height: 120px;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+    }
+    .gallery-slot span {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Contact & Shortlist Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .panel-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .form-full { grid-column: 1 / -1; }
+    .form-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+      font-weight: 700;
+    }
+    .form-feedback.is-error {
+      display: block;
+      background: var(--surface-container);
+      border-left: 4px solid var(--error);
+      color: var(--error);
+    }
+    .form-feedback.is-success {
+      display: block;
+      background: var(--primary-container);
+      border-left: 4px solid var(--positive);
+      color: var(--positive);
+    }
+    .shortlist-items {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .shortlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-inner, .media-split, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-section {
+        min-height: auto;
+        padding: var(--space-xl) var(--space-md);
+      }
+      .filter-controls, .form-grid, .gallery-grid, .sector-bar-row {
+        grid-template-columns: 1fr;
+      }
+      .sector-bar-count {
+        text-align: left;
+      }
+      .nav-links { display: none; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      * {
+        background: var(--print-bg) !important;
+        color: var(--print-ink) !important;
+        box-shadow: none !important;
+      }
+      .top-bar, .filter-bar, .top-actions, .hero-actions, .project-card-actions, .pagination-bar, #btn-show-all, .no-print {
+        display: none !important;
+      }
+      .hero-section {
+        min-height: auto !important;
+        border-bottom: 2px solid var(--print-ink) !important;
+        padding: 1rem 0 !important;
+      }
+      .hero-bg-svg { display: none !important; }
+      .page-grid {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .table-wrap {
+        overflow: visible !important;
+        border: none !important;
+      }
+      table.legal-table {
+        min-width: 0 !important;
+        font-size: 9pt !important;
+      }
+      .legal-table th, .legal-table td {
+        border: 1px solid var(--print-border) !important;
+        padding: 4pt !important;
+      }
+      .project-card, .figure-card, .timeline-item, .policy-card {
+        break-inside: avoid;
+        border: 1px solid var(--print-border) !important;
+      }
+      #cards-container { display: none !important; }
+      #table-container { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-mark">
+        <span class="brand-badge" aria-hidden="true"><i data-lucide="landmark"></i></span>
+        <span>Cổng Thông Tin Xúc Tiến Đầu Tư Thành Phố Cần Thơ</span>
+      </div>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link" href="#tong-quan">Tổng quan</a>
+        <a class="nav-link" href="#danh-muc">Danh mục 90 dự án</a>
+        <a class="nav-link" href="#tien-do">Tiến độ &amp; Pháp lý</a>
+        <a class="nav-link" href="#chinh-sach">Tổ chức thực hiện</a>
+        <a class="nav-link" href="#ban-do-hinh-anh">Bản đồ &amp; Thư viện</a>
+        <a class="nav-link" href="#lien-he">Liên hệ</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-theme" onclick="toggleTheme()" aria-label="Chuyển đổi giao diện sáng và tối">
+          <i data-lucide="moon" aria-hidden="true"></i>
+          <span id="theme-label">Giao diện tối</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">
+          <i data-lucide="printer" aria-hidden="true"></i>
+          <span>In danh mục</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-section" id="hero">
+    <svg class="hero-bg-svg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="grid-pattern" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="600" fill="url(#grid-pattern)" />
+      <path d="M0 440 Q 300 370 600 440 T 1200 420 L 1200 600 L 0 600 Z" fill="currentColor" opacity="0.25"/>
+      <path d="M0 500 Q 350 450 700 500 T 1200 480 L 1200 600 L 0 600 Z" fill="currentColor" opacity="0.35"/>
+    </svg>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">
+          <i data-lucide="file-check-2" aria-hidden="true"></i>
+          <span>Ủy ban nhân dân Thành phố Cần Thơ • Định hướng đến năm 2030</span>
+        </div>
+        <h1 class="hero-title">Danh Mục Dự Án Mời Gọi Đầu Tư Vào Thành Phố Cần Thơ Đến Năm 2030 (Đợt 1 &amp; Đợt 2 Năm 2026)</h1>
+        <p class="hero-lede">
+          Tổng hợp nguyên văn 90 dự án thuộc 10 lĩnh vực mời gọi đầu tư được Ủy ban nhân dân thành phố Cần Thơ ban hành kèm theo Quyết định số 2509/QĐ-UBND ngày 28 tháng 5 năm 2026 (Đợt 1: 85 dự án) và Quyết định số 3867/QĐ-UBND ngày 03 tháng 8 năm 2026 (Đợt 2: 05 dự án).
+        </p>
+        <div class="hero-actions">
+          <a href="#danh-muc" class="btn hero-cta-primary">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <span>Tra cứu 90 dự án đầu tư</span>
+          </a>
+          <a href="#lien-he" class="btn hero-cta-outline">
+            <i data-lucide="mail" aria-hidden="true"></i>
+            <span>Đăng ký tiếp cận thông tin dự án</span>
+          </a>
+        </div>
+      </div>
+      <aside class="hero-dossier-panel" aria-label="Văn bản pháp lý ban hành">
+        <h2>Căn Cứ Ban Hành Chính Thức</h2>
+        <ul class="dossier-list">
+          <li>
+            <strong>Quyết định số 2509/QĐ-UBND (Ngày 28/5/2026)</strong>
+            Về việc ban hành Danh mục dự án mời gọi đầu tư vào thành phố Cần Thơ đến năm 2030 (đợt 1) — Tổng: 85 dự án. Chủ tịch Trương Cảnh Tuyên ký (theo Tờ trình số 407/TTr-STC ngày 25/5/2026 của Sở Tài chính).
+          </li>
+          <li>
+            <strong>Quyết định số 3867/QĐ-UBND (Ngày 03/8/2026)</strong>
+            Về việc ban hành Danh mục dự án mời gọi đầu tư vào thành phố Cần Thơ đến năm 2030 (đợt 2) — Tổng cộng: 05 dự án. Chủ tịch Trương Cảnh Tuyên ký (theo Tờ trình số 546/TTr-STC ngày 06/7/2026 của Sở Tài chính).
+          </li>
+          <li>
+            <strong>Quyết định số 3639/QĐ-UBND (Ngày 31/12/2025)</strong>
+            Về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main class="page-grid">
+    <!-- 1. KPI Summary Strip + Breakdown -->
+    <section id="tong-quan" aria-labelledby="heading-tong-quan">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Số Liệu Tổng Quan</div>
+          <h2 class="section-title" id="heading-tong-quan">Cơ Cấu Danh Mục Dự Án Mời Gọi Đầu Tư (Tổng: 90 Dự Án)</h2>
+          <p class="section-subtitle">Thống kê chính xác theo Phụ lục Đợt 1 (85 dự án), Phụ lục Đợt 2 (05 dự án) và Bảng tổng hợp triển khai danh mục dự án mời gọi đầu tư vào thành phố Cần Thơ đến năm 2030.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="figure-card">
+          <div class="figure-label">Tổng số dự án mời gọi</div>
+          <div class="figure-value">90 dự án</div>
+          <div class="figure-note">Tổng hợp Đợt 1 (85 dự án) &amp; Đợt 2 (05 dự án)</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">Đợt 1 (QĐ 2509/QĐ-UBND)</div>
+          <div class="figure-value">85 dự án</div>
+          <div class="figure-note">Ban hành ngày 28 tháng 5 năm 2026</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">Đợt 2 (QĐ 3867/QĐ-UBND)</div>
+          <div class="figure-value">05 dự án</div>
+          <div class="figure-note">Ban hành ngày 03 tháng 8 năm 2026</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">Số lĩnh vực mời gọi</div>
+          <div class="figure-value">10 lĩnh vực</div>
+          <div class="figure-note">Từ Hạ tầng KCN, Đô thị đến Nông nghiệp CNC</div>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">Dự án quy mô lớn nhất</div>
+          <div class="figure-value">&gt; 40.000 ha</div>
+          <div class="figure-note">Khu Kinh tế Trần Đề (khu vực ven biển, lấn biển)</div>
+        </article>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-panel-head">
+          <h3>Phân Bổ 90 Dự Án Theo 10 Lĩnh Vực (Nhấn vào lĩnh vực để lọc nhanh danh mục)</h3>
+          <span class="figure-label">Nguồn: Phụ lục QĐ 2509/QĐ-UBND &amp; QĐ 3867/QĐ-UBND</span>
+        </div>
+        <div class="sector-bars" id="sector-bars"></div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Filter, Card Overview & Full Legal Table -->
+    <section id="danh-muc" aria-labelledby="heading-danh-muc">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Tra Cứu Nguyên Văn</div>
+          <h2 class="section-title" id="heading-danh-muc">Danh Mục Chi Tiết Các Dự Án Đầu Tư Đến Năm 2030</h2>
+          <p class="section-subtitle">Hiển thị đầy đủ 100% nội dung Tên dự án, Địa điểm, Mục tiêu - quy mô - thông tin liên quan, Cơ sở pháp lý dự án và Ghi chú theo đúng văn bản gốc.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-controls">
+          <div class="field-group">
+            <label class="field-label" for="search-input">Tìm kiếm theo tên dự án, địa điểm, số quyết định</label>
+            <input type="text" id="search-input" class="field-input" placeholder="Ví dụ: Trần Đề, Sông Hậu, 3639/QĐ-UBND, Vĩnh Thanh..." oninput="applyFilters()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sector-select">Lĩnh vực đầu tư</label>
+            <select id="sector-select" class="field-select" onchange="applyFilters()">
+              <option value="ALL">Tất cả 10 lĩnh vực (90 dự án)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="batch-select">Đợt ban hành</label>
+            <select id="batch-select" class="field-select" onchange="applyFilters()">
+              <option value="ALL">Cả 2 đợt (90 dự án)</option>
+              <option value="Đợt 1 (QĐ 2509)">Đợt 1 — QĐ 2509/QĐ-UBND (85 dự án)</option>
+              <option value="Đợt 2 (QĐ 3867)">Đợt 2 — QĐ 3867/QĐ-UBND (05 dự án)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="resetFilters()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Đặt lại</span>
+          </button>
+        </div>
+
+        <div class="filter-meta-row">
+          <div class="result-counter" id="result-counter">Đang hiển thị 90 / 90 dự án</div>
+          <div class="view-switches">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-view-both" onclick="setViewMode('both')">Thẻ &amp; Bảng</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-view-cards" onclick="setViewMode('cards')">Chỉ xem Thẻ</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-view-table" onclick="setViewMode('table')">Chỉ xem Bảng pháp lý</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportFilteredCsv()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Xuất CSV</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="cards-container">
+        <div class="card-grid" id="project-cards-grid"></div>
+      </div>
+
+      <!-- Detailed Legal Table Container -->
+      <div id="table-container" class="table-wrap">
+        <table class="legal-table" aria-label="Bảng thông số chi tiết và cơ sở pháp lý các dự án đầu tư Thành phố Cần Thơ">
+          <thead>
+            <tr>
+              <th class="col-stt">STT / Đợt</th>
+              <th class="col-name">Tên dự án</th>
+              <th class="col-loc">Địa điểm</th>
+              <th class="col-scope">Mục tiêu, quy mô và các thông tin liên quan đến dự án</th>
+              <th class="col-legal">Cơ sở pháp lý dự án</th>
+              <th class="col-note">Ghi chú &amp; Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="project-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Pagination / Show All Bar -->
+      <div class="pagination-bar" id="pagination-bar">
+        <div id="pagination-info">Hiển thị từ 1 đến 12 trong tổng số 90 dự án</div>
+        <div class="view-switches">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-prev-page" onclick="changePage(-1)">Trang trước</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-next-page" onclick="changePage(1)">Trang sau</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-show-all" onclick="toggleShowAll()">Hiển thị toàn bộ kết quả</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Timeline -->
+    <section id="tien-do" aria-labelledby="heading-tien-do">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Lộ Trình Pháp Lý &amp; Ban Hành</div>
+          <h2 class="section-title" id="heading-tien-do">Timeline Tiến Độ Pháp Lý &amp; Triển Khai Quy Hoạch Đến Năm 2030</h2>
+          <p class="section-subtitle">Các mốc thời gian và văn bản chỉ đạo, phê duyệt quy hoạch được ghi nhận trực tiếp trong hồ sơ Quyết định số 2509/QĐ-UBND, Quyết định số 3867/QĐ-UBND và các phụ lục kèm theo.</p>
+        </div>
+      </div>
+
+      <div class="timeline-list">
+        <article class="timeline-item">
+          <div class="timeline-date">Ngày 31 tháng 12 năm 2025</div>
+          <h3 class="timeline-title">Phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ &amp; Danh mục đấu thầu</h3>
+          <p>Ủy ban nhân dân thành phố Cần Thơ ban hành Quyết định số 3639/QĐ-UBND về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050 (với các Phụ lục I, II, III, IV, X, XIV, XVIII). Cùng ngày, Hội đồng nhân dân thành phố Cần Thơ ban hành Nghị quyết số 293/NQ-HĐND thông qua Danh mục các khu đất thực hiện đấu thầu dự án đầu tư có sử dụng đất.</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">Ngày 16 tháng 3 năm 2026 &amp; 24 tháng 3 năm 2026</div>
+          <h3 class="timeline-title">Họp lãnh đạo UBND Thành phố &amp; Thông báo kết luận</h3>
+          <p>Kết luận của Chủ tịch, các Phó Chủ tịch Ủy ban nhân dân thành phố Cần Thơ tại cuộc họp ngày 16 tháng 3 năm 2026 cho ý kiến các nội dung thuộc thẩm quyền (Thông báo số 95/TB-VPUB ngày 24 tháng 3 năm 2026).</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">Ngày 31 tháng 3 năm 2026 &amp; 29 tháng 4 năm 2026</div>
+          <h3 class="timeline-title">Nghị định hướng dẫn Luật Đầu tư &amp; Danh mục khu đất đấu thầu đợt 2</h3>
+          <p>Chính phủ ban hành Nghị định số 96/2026/NĐ-CP ngày 31 tháng 3 năm 2026 quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đầu tư (ngày 11 tháng 12 năm 2025). Ngày 29 tháng 4 năm 2026, Hội đồng nhân dân thành phố Cần Thơ ban hành Nghị quyết số 22/NQ-HĐND thông qua Danh mục các khu đất thực hiện đấu thầu dự án đầu tư có sử dụng đất trên địa bàn thành phố Cần Thơ (đợt 2).</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">Ngày 14 tháng 5 năm 2026 &amp; 25 tháng 5 năm 2026</div>
+          <h3 class="timeline-title">Kết luận Ban Thường vụ Thành ủy &amp; Tờ trình Sở Tài chính (Đợt 1)</h3>
+          <p>Ban Thường vụ Thành ủy Cần Thơ ban hành Thông báo số 222-TB/TU ngày 14 tháng 5 năm 2026; Sở Tài chính trình UBND Thành phố tại Tờ trình số 407/TTr-STC ngày 25 tháng 5 năm 2026.</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">Ngày 28 tháng 5 năm 2026</div>
+          <h3 class="timeline-title">Ban hành Quyết định số 2509/QĐ-UBND (Đợt 1 — 85 dự án)</h3>
+          <p>Chủ tịch UBND thành phố Cần Thơ Trương Cảnh Tuyên ký ban hành Quyết định số 2509/QĐ-UBND về việc ban hành Danh mục dự án mời gọi đầu tư vào thành phố Cần Thơ đến năm 2030 (đợt 1) gồm 85 dự án thuộc 10 lĩnh vực.</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">Ngày 06 tháng 7 năm 2026 &amp; 29 tháng 7 năm 2026</div>
+          <h3 class="timeline-title">Tờ trình Sở Tài chính &amp; Kết luận Thành ủy (Đợt 2)</h3>
+          <p>Sở Tài chính trình UBND Thành phố tại Tờ trình số 546/TTr-STC ngày 06 tháng 7 năm 2026; tập thể Ban Thường vụ Thành ủy ban hành Kết luận số 377-KL/TU ngày 29 tháng 7 năm 2026 của Thành ủy Cần Thơ.</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">Ngày 03 tháng 8 năm 2026 &amp; 26 tháng 8 năm 2026</div>
+          <h3 class="timeline-title">Ban hành Quyết định số 3867/QĐ-UBND (Đợt 2 — 05 dự án)</h3>
+          <p>Chủ tịch UBND thành phố Cần Thơ Trương Cảnh Tuyên ký ban hành Quyết định số 3867/QĐ-UBND về việc ban hành Danh mục dự án mời gọi đầu tư vào thành phố Cần Thơ đến năm 2030 (đợt 2) bổ sung 05 dự án. Tiếp đó, ngày 26 tháng 8 năm 2026 ban hành Quyết định số 4446/QĐ-UBND phê duyệt quyền sử dụng đất đối với 05 ha đất thuộc thửa đất số 734, tờ bản đồ số 43 tại Quốc lộ 60, phường Sóc Trăng cho Dự án cơ sở giáo dục đào tạo.</p>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">Giai đoạn đến năm 2030, tầm nhìn đến năm 2050</div>
+          <h3 class="timeline-title">Tổ chức công bố, hoàn thiện quy hoạch phân khu, đấu thầu &amp; đấu giá lựa chọn nhà đầu tư</h3>
+          <p>Sở Tài chính chủ trì công bố công khai và tiếp tục đề xuất các đợt tiếp theo; các sở, ban, ngành, UBND phường, xã hỗ trợ, hướng dẫn và hoàn thiện thủ tục quy hoạch phân khu tỷ lệ 1/2000, phương án đấu thầu dự án có sử dụng đất, phương án đấu giá quyền sử dụng đất và phương án sử dụng đất rừng theo quy định.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Policy & Governance Block -->
+    <section id="chinh-sach" aria-labelledby="heading-chinh-sach">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Chính Sách, Căn Cứ &amp; Trách Nhiệm Cơ Quan</div>
+          <h2 class="section-title" id="heading-chinh-sach">Khối Ưu Đãi Chính Sách, Hình Thức Lựa Chọn Nhà Đầu Tư &amp; Tổ Chức Thực Hiện</h2>
+          <p class="section-subtitle">Tổng hợp đúng theo Điều 2 Quyết định số 2509/QĐ-UBND, Điều 2 Quyết định số 3867/QĐ-UBND và thông tin địa bàn, phương thức thực hiện trong Phụ lục kèm theo.</p>
+        </div>
+      </div>
+
+      <div class="policy-grid">
+        <article class="policy-card">
+          <h3>Trách nhiệm của Sở Tài chính (Điều 2, Khoản 1)</h3>
+          <ul>
+            <li>Công bố đầy đủ, công khai Danh mục dự án mời gọi đầu tư vào thành phố Cần Thơ đến năm 2030 (đợt 1 và đợt 2) theo đúng quy định.</li>
+            <li>Chủ trì, phối hợp với các sở, ban, ngành thành phố, Ủy ban nhân dân phường, xã và đơn vị có liên quan tiếp tục rà soát, cập nhật, đề xuất ban hành Danh mục dự án mời gọi đầu tư các đợt tiếp theo, đảm bảo đúng quy định và định hướng phát triển của thành phố Cần Thơ.</li>
+            <li>Phối hợp Sở Nông nghiệp và Môi trường hoàn thiện phân bổ chỉ tiêu sử dụng đất trong Quy hoạch thành phố Cần Thơ thời kỳ 2021-2030 đối với các dự án năng lượng mặt trời.</li>
+          </ul>
+        </article>
+
+        <article class="policy-card">
+          <h3>Hỗ trợ Nhà đầu tư &amp; Phối hợp Sở Ngành (Điều 2, Khoản 2)</h3>
+          <ul>
+            <li>Các sở, ban, ngành thành phố, Ủy ban nhân dân phường, xã và các đơn vị liên quan theo chức năng, nhiệm vụ và thẩm quyền, tích cực hỗ trợ, hướng dẫn, tạo điều kiện theo quy định pháp luật cho các Nhà đầu tư quan tâm, nghiên cứu thực hiện các dự án tại Phụ lục.</li>
+            <li>Khung pháp lý áp dụng: Luật Tổ chức chính quyền địa phương ngày 16 tháng 6 năm 2025; Luật Đầu tư ngày 11 tháng 12 năm 2025; Nghị định số 96/2026/NĐ-CP ngày 31 tháng 3 năm 2026 của Chính phủ.</li>
+            <li>Địa bàn có điều kiện kinh tế - xã hội đặc biệt khó khăn theo Quyết định số 2914/QĐ-UBND ngày 08/12/2025 của UBND thành phố Cần Thơ được ghi nhận tại Dự án Điện gió Sao Mai 1 (Xã Xà Phiên) và Nhà máy điện mặt trời Hồ Nước Ngọt (Xã Vĩnh Tường).</li>
+          </ul>
+        </article>
+
+        <article class="policy-card">
+          <h3>Phương thức Lựa chọn Nhà đầu tư &amp; Chuẩn bị Quỹ đất</h3>
+          <ul>
+            <li><strong>Đấu thầu dự án đầu tư có sử dụng đất:</strong> Thực hiện theo Nghị quyết số 293/NQ-HĐND ngày 31/12/2025 và Nghị quyết số 22/NQ-HĐND ngày 29/4/2026 của HĐND thành phố Cần Thơ (Sở Nông nghiệp và Môi trường chủ trì xây dựng danh mục khu đất đấu thầu).</li>
+            <li><strong>Đấu giá quyền sử dụng đất:</strong> Áp dụng tại một số khu đất nhà nước quản lý như Khu nhà ở thương mại - dịch vụ Phường 1, Phường 2 (Phường Vĩnh Châu), Nhà máy đốt rác phát điện xã Mỹ Hương (Quyết định số 1702/QĐ-UBND ngày 27/6/2025), Dự án cơ sở giáo dục đào tạo Quốc lộ 60 (Phường Sóc Trăng).</li>
+            <li><strong>Quy hoạch phân khu &amp; Đất rừng:</strong> Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ, Sở Xây dựng hoàn thiện Quy hoạch phân khu 1/2000; Sở Nông nghiệp và Môi trường chủ trì Phương án sử dụng đất rừng tại Lung Ngọc Hoàng và Cù Lao Dung.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Map & Gallery Placeholders -->
+    <section id="ban-do-hinh-anh" aria-labelledby="heading-ban-do">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Không Gian &amp; Tư Liệu Trực Quan</div>
+          <h2 class="section-title" id="heading-ban-do">Khung Chờ Bản Đồ Quy Hoạch &amp; Thư Viện Ảnh Dự Án</h2>
+          <p class="section-subtitle">Khu vực dành sẵn để tích hợp lớp bản đồ số GIS theo ranh giới quy hoạch phân khu và bộ ảnh phối cảnh, hiện trạng quỹ đất của từng dự án.</p>
+        </div>
+      </div>
+
+      <div class="media-split">
+        <div class="placeholder-frame">
+          <div class="chart-panel-head">
+            <h3>Khung Chờ Tích Hợp Bản Đồ Số Quy Hoạch (GIS)</h3>
+            <span class="tag">Placeholder Bản đồ</span>
+          </div>
+          <div class="map-canvas-mock" role="img" aria-label="Khung chờ tích hợp bản đồ phân bố không gian các dự án đầu tư Thành phố Cần Thơ">
+            <svg viewBox="0 0 420 180" width="100%" height="160" aria-hidden="true">
+              <rect x="8" y="8" width="404" height="164" rx="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <path d="M 35 120 Q 120 75 210 105 T 385 70" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="95" cy="92" r="7" fill="currentColor"/>
+              <circle cx="205" cy="103" r="8" fill="currentColor"/>
+              <circle cx="315" cy="82" r="9" fill="currentColor"/>
+              <text x="95" y="75" text-anchor="middle" font-size="11" fill="currentColor" font-family="Times New Roman">Ô Môn / Thốt Nốt</text>
+              <text x="205" y="128" text-anchor="middle" font-size="11" fill="currentColor" font-family="Times New Roman">Cái Răng / Bình Thủy / Vị Thanh</text>
+              <text x="315" y="62" text-anchor="middle" font-size="11" fill="currentColor" font-family="Times New Roman">Khu Kinh tế Trần Đề / Cù Lao Dung</text>
+            </svg>
+            <p><strong>Vị trí chờ tích hợp bản đồ ranh giới quy hoạch 1/2000 &amp; 1/500</strong><br>
+            Sẵn sàng kết nối tọa độ VN-2000 và ranh giới 90 khu đất mời gọi đầu tư thuộc địa bàn thành phố Cần Thơ (bao gồm khu vực Long Tuyền, Hưng Phú, Thốt Nốt, Ô Môn, Vị Thanh, Sóc Trăng, Trần Đề, Cù Lao Dung...).</p>
+          </div>
+        </div>
+
+        <div class="placeholder-frame">
+          <div class="chart-panel-head">
+            <h3>Thư Viện Ảnh Phối Cảnh &amp; Hiện Trạng Quỹ Đất</h3>
+            <span class="tag">Placeholder Hình ảnh</span>
+          </div>
+          <div class="gallery-grid">
+            <div class="gallery-slot">
+              <i data-lucide="factory" aria-hidden="true"></i>
+              <span>Ảnh 01 — Hạ tầng Khu &amp; Cụm công nghiệp (23 dự án)</span>
+            </div>
+            <div class="gallery-slot">
+              <i data-lucide="building-2" aria-hidden="true"></i>
+              <span>Ảnh 02 — Các Khu đô thị mới &amp; Nhà ở (39 dự án)</span>
+            </div>
+            <div class="gallery-slot">
+              <i data-lucide="ship" aria-hidden="true"></i>
+              <span>Ảnh 03 — Khu Kinh tế Trần Đề &amp; Khu Công nghệ số</span>
+            </div>
+            <div class="gallery-slot">
+              <i data-lucide="wind" aria-hidden="true"></i>
+              <span>Ảnh 04 — Năng lượng gió, mặt trời &amp; sinh khối (06 dự án)</span>
+            </div>
+            <div class="gallery-slot">
+              <i data-lucide="trees" aria-hidden="true"></i>
+              <span>Ảnh 05 — Du lịch Lung Ngọc Hoàng, Cù Lao Dung, Hồ Sen</span>
+            </div>
+            <div class="gallery-slot">
+              <i data-lucide="sprout" aria-hidden="true"></i>
+              <span>Ảnh 06 — Nông nghiệp ứng dụng công nghệ cao (07 dự án)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact Form + Investor Shortlist -->
+    <section id="lien-he" aria-labelledby="heading-lien-he">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Tiếp Nhận Đề Xuất &amp; Hỗ Trợ Nhà Đầu Tư</div>
+          <h2 class="section-title" id="heading-lien-he">Biểu Mẫu Liên Hệ &amp; Hồ Sơ Dự Án Quan Tâm</h2>
+          <p class="section-subtitle">Theo Điều 2 Quyết định số 2509/QĐ-UBND và 3867/QĐ-UBND, Sở Tài chính cùng các sở, ban, ngành và UBND phường, xã tiếp nhận, hướng dẫn và tạo điều kiện cho Nhà đầu tư quan tâm nghiên cứu dự án.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <form class="panel-box" id="investor-form" onsubmit="handleFormSubmit(event)" novalidate>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="inv-name">Họ và tên người liên hệ *</label>
+              <input type="text" id="inv-name" class="field-input" required oninput="saveDraftState()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inv-org">Tên tổ chức / Doanh nghiệp / Nhà đầu tư *</label>
+              <input type="text" id="inv-org" class="field-input" required oninput="saveDraftState()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inv-email">Địa chỉ Email *</label>
+              <input type="email" id="inv-email" class="field-input" required oninput="saveDraftState()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inv-phone">Số điện thoại liên hệ *</label>
+              <input type="tel" id="inv-phone" class="field-input" required oninput="saveDraftState()">
+            </div>
+            <div class="field-group form-full">
+              <label class="field-label" for="inv-project">Dự án quan tâm nghiên cứu đầu tư</label>
+              <select id="inv-project" class="field-select" onchange="saveDraftState()">
+                <option value="">-- Chọn dự án trong Danh mục 90 dự án (hoặc để trống để đăng ký chung) --</option>
+              </select>
+            </div>
+            <div class="field-group form-full">
+              <label class="field-label" for="inv-message">Nội dung đề xuất, yêu cầu cung cấp thông tin quy hoạch &amp; hồ sơ đấu thầu/đấu giá *</label>
+              <textarea id="inv-message" class="field-textarea" required oninput="saveDraftState()"></textarea>
+            </div>
+          </div>
+          <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Gửi phiếu đăng ký quan tâm</span>
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="clearFormAndDraft()">Xóa nội dung nháp</button>
+          </div>
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="panel-box" aria-label="Danh sách dự án đã đánh dấu quan tâm">
+          <h3 style="margin-top:0; color:var(--tertiary);">Danh Sách Dự Án Đã Đánh Dấu (<span id="shortlist-count">0</span>)</h3>
+          <p id="shortlist-empty-msg" style="color:var(--on-surface-variant); margin-bottom:var(--space-sm);">
+            Chưa có dự án nào được đánh dấu. Nhấn nút <strong>"Quan tâm"</strong> tại từng thẻ hoặc dòng trong bảng để lưu danh sách dự án theo dõi.
+          </p>
+          <ul class="shortlist-items" id="shortlist-list"></ul>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); border-top:var(--hairline); padding-top:var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportShortlistCsv()">Xuất danh sách quan tâm (CSV)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-shortlist" onclick="clearShortlist(this)">Xóa danh sách</button>
+          </div>
+          <div style="margin-top:var(--space-md); padding:var(--space-sm); background:var(--surface-container); border-radius:var(--rounded); font-size:0.88rem;">
+            <strong>Đầu mối công bố theo Quyết định:</strong><br>
+            • Cơ quan chủ trì công bố: Sở Tài chính thành phố Cần Thơ.<br>
+            • Phối hợp thực hiện: Các sở, ban, ngành thành phố, Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ, Ủy ban nhân dân phường, xã có dự án.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Nguồn dữ liệu chính thức:</strong> Quyết định số 2509/QĐ-UBND ngày 28/5/2026 (Đợt 1: 85 dự án), Quyết định số 3867/QĐ-UBND ngày 03/8/2026 (Đợt 2: 05 dự án) và Bảng tổng hợp triển khai danh mục dự án mời gọi đầu tư vào thành phố Cần Thơ đến năm 2030.
+      </div>
+      <div>
+        UBND Thành phố Cần Thơ • Dữ liệu giữ nguyên 100% nội dung văn bản gốc.
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const SECTORS = [
+      { id: `KCN`, label: `I. Lĩnh vực hạ tầng khu công nghiệp`, count: 15 },
+      { id: `CCN`, label: `II. Lĩnh vực hạ tầng cụm công nghiệp`, count: 8 },
+      { id: `NANG_LUONG`, label: `III. Lĩnh vực năng lượng`, count: 6 },
+      { id: `CHAT_THAI`, label: `IV. Lĩnh vực xử lý chất thải và công viên nghĩa trang tập trung`, count: 3 },
+      { id: `DO_THI`, label: `V. Lĩnh vực đô thị - nhà ở`, count: 39 },
+      { id: `THUONG_MAI`, label: `VI. Lĩnh vực thương mại`, count: 3 },
+      { id: `GIAO_DUC`, label: `VII. Lĩnh vực giáo dục`, count: 1 },
+      { id: `KINH_TE`, label: `VIII. Lĩnh vực kinh tế`, count: 2 },
+      { id: `DU_LICH`, label: `IX. Lĩnh vực du lịch`, count: 6 },
+      { id: `NONG_NGHIEP`, label: `X. Lĩnh vực nông nghiệp công nghệ cao`, count: 7 }
+    ];
+
+    const LEGAL_3639_KCN = `Danh mục Khu chức năng phát triển khu công nghiệp, cụm công nghiệp thành phố Cần Thơ thời kỳ 2021-2030, tầm nhìn đến năm 2050 (Phụ lục II) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.`;
+    const LEGAL_3639_DOTHI = `Phù hợp định hướng quy hoạch phát triển hệ thống đô thị Thành phố Cần Thơ thời kỳ 2021-2030 (phụ lục I) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.`;
+    const LEGAL_293 = `Nghị quyết số 293/NQ-HĐND ngày 31/12/2025 của Hội đồng nhân dân thành phố Cần Thơ thông qua Danh mục các khu đất thực hiện đấu thầu dự án đầu tư có sử dụng đất.`;
+    const LEGAL_1237 = `Quyết định số 1237/QĐ-UBND ngày 23/6/2020 của UBND thành phố về việc phê duyệt Đồ án quy hoạch phân khu tỷ lệ 1/5000 Quận Cái Răng, thành phố Cần Thơ, đến năm 2030, tầm nhìn đến năm 2050.`;
+    const LEGAL_1452 = `Quyết định số 1452/QĐ-UBND ngày 21/7/2020 của UBND thành phố về việc phê duyệt Đồ án quy hoạch phân khu tỷ lệ 1/5000 Quận Thốt Nốt, thành phố Cần Thơ, đến năm 2030, tầm nhìn đến năm 2050.`;
+    const LEGAL_3639_NONGNGHIEP = `Danh mục khu chức năng các công trình sản xuất nông nghiệp tập trung thành phố Cần Thơ thời kỳ 2021-2030, tầm nhìn đến năm 2050 (Phụ lục IV) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.`;
+    const LEGAL_3639_DULICH = `Danh mục Khu chức năng phát triển các khu du lịch thành phố Cần Thơ thời kỳ 2021-2030, tầm nhìn đến năm 2050 (Phụ lục III) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.`;
+    const LEGAL_3422_CLD = `Phù hợp Quy hoạch xây dựng vùng huyện Cù Lao Dung, tỉnh Sóc Trăng đến năm 2040, tầm nhìn đến năm 2050 đã được Ủy ban nhân dân tỉnh Sóc Trăng (cũ) phê duyệt tại Quyết định số 3422/QĐ-UBND ngày 27/12/2023.`;
+    const LEGAL_1509_DIEN = `Dự án phù hợp Kế hoạch thực hiện Quy hoạch phát triển điện lực quốc gia thời kỳ 2021-2030, tầm nhìn đến năm 2050 điều chỉnh được Bộ Công Thương phê duyệt tại Quyết định số 1509/QĐ-BCT ngày 30/5/2025.\n- Phương án phát triển hạ tầng cấp điện thành phố Cần Thơ thời kỳ 2021-2030, tầm nhìn đến năm 2050 (Phụ lục X) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.`;
+    const NOTE_DAU_THAU_NNMT = `Sở Nông nghiệp và Môi trường chủ trì xây dựng Danh mục các khu đất đấu thầu dự án đầu tư có sử dụng đất đối với khu đất thực hiện đấu thầu lựa chọn nhà đầu tư trình cơ quan có thẩm quyền phê duyệt.`;
+    const NOTE_HOAN_THIEN_QH = `Sở Xây dựng, Ban Quản lý dự án đầu tư xây dựng công trình dân dụng và công nghiệp hoàn thiện Quy hoạch phân khu.`;
+    const NOTE_DIA_PHUONG_DAU_THAU = `Địa phương đề xuất thông tin dự án chuẩn bị đấu thầu.`;
+    const NOTE_PHUONG_AN_RUNG = `Sở Nông nghiệp và Môi trường chủ trì xây dựng Phương án sử dụng đất rừng trình cơ quan nhà nước có thẩm quyền phê duyệt.\nUBND xã Cù Lao Dung chủ trì xây dựng Quy hoạch chung xây dựng cấp xã.`;
+    const MUCTIEU_DOTHI_MAU = `Đầu tư xây dựng Khu đô thị mới hiện đại, đồng bộ hệ thống hạ tầng kỹ thuật và hạ tầng xã hội; đáp ứng nhu cầu về nhà ở, đất ở của địa phương; đáp ứng nhu cầu về dịch vụ thương mại, văn hóa, giáo dục, thể dục thể thao cho người dân sống trong Khu đô thị.`;
+    const MUCTIEU_NONGNGHIEP_MAU = `Đầu tư xây dựng Khu nông nghiệp ứng dụng công nghệ cao khép kín, nghiên cứu, phát triển và ứng dụng công nghệ cao vào sản xuất để nâng cao chất lượng, giá trị nông sản.`;
+
+    const PROJECTS = [
+      // I. KCN (15 dự án: 14 đợt 1 + 1 đợt 2)
+      { id: 1, stt: `1`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Khu công nghiệp Sông Hậu (phân khu 1)`, loc: `Xã An Lạc Thôn, Thành phố Cần Thơ`, scope: `Diện tích: 121 ha (đã giải phóng mặt bằng khoảng 88,59 ha)\nMục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng khu công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Đã được UBND tỉnh Sóc Trăng (cũ) phê duyệt Đồ án quy hoạch phân khu xây dựng (tỷ lệ 1/2.000) tại Quyết định số 3390/QĐ-UBND ngày 26/12/2024.`, note: `` },
+      { id: 2, stt: `2`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Khu công nghiệp Sông Hậu (phân khu 2)`, loc: `Xã An Lạc Thôn, Thành phố Cần Thơ`, scope: `Diện tích: 160,57 ha (đất dân)\nMục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng khu công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Đã được UBND tỉnh Sóc Trăng (cũ) phê duyệt Đồ án quy hoạch phân khu xây dựng (tỷ lệ 1/2.000) tại Quyết định số 3390/QĐ-UBND ngày 26/12/2024.`, note: `` },
+      { id: 3, stt: `3`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp Tân Hòa`, loc: `Xã Tân Hòa, Thành phố Cần Thơ`, scope: `Diện tích: 205 ha (đất dân)\nMục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Đã được UBND tỉnh Hậu Giang (cũ) phê duyệt Đồ án Quy hoạch phân khu xây dựng (tỷ lệ 1/2.000) tại Quyết định số 1801/QĐ-UBND ngày 13/12/2024.`, note: `` },
+      { id: 4, stt: `4`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp công nghệ cao Quận Ô Môn`, loc: `Phường Phước Thới, Thành phố Cần Thơ`, scope: `Diện tích: Dự kiến 250 ha\nMục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Sở Xây dựng đã tổ chức lập, thông qua Hội đồng thẩm định, chưa trình phê duyệt Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 5, stt: `5`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Mở rộng Khu công nghiệp An nghiệp`, loc: `Xã An Ninh, Thành phố Cần Thơ`, scope: `Diện tích: Dự kiến 169 ha\nMục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng mở rộng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đang trình phê duyệt dự toán lập nhiệm vụ Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 6, stt: `6`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp Trần Đề 2`, loc: `Xã Trần Đề, Thành phố Cần Thơ`, scope: `Diện tích: Dự kiến 700 ha\nMục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đang trình phê duyệt dự toán lập nhiệm vụ Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 7, stt: `7`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp Nhơn Nghĩa A`, loc: `Xã Tân Hòa, Thành phố Cần Thơ`, scope: `Diện tích: Dự kiến 252 ha\nMục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đề xuất lập Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 8, stt: `8`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp-đô thị-dịch vụ Phú Mỹ`, loc: `Xã An Ninh, xã Mỹ Hương, phường Mỹ Xuyên, Thành phố Cần Thơ`, scope: `Diện tích: Dự kiến 1.125 ha\nMục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp- đô thị, dịch vụ`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đang trình phê duyệt dự toán lập nhiệm vụ Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 9, stt: `9`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp-đô thị-dịch vụ Trần Đề`, loc: `Xã Trần Đề, xã Lịch Hội Thượng, Thành phố Cần Thơ`, scope: `Diện tích: Dự kiến 638 ha\nMục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp- đô thị, dịch vụ`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ tổ chức nghiên cứu lập Quy hoạch phân khu tỷ lệ 1/2000 theo ranh giới mới được phê duyệt theo điều chỉnh Quy hoạch Thành phố Cần Thơ` },
+      { id: 10, stt: `10`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp Đông Phú`, loc: `Xã Châu Thành, Thành phố Cần Thơ`, scope: `- Diện tích: 120 ha;\n- Mục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đang xin chủ trương lập Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 11, stt: `11`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp Tân Bình`, loc: `Xã Tân Bình, Thành phố Cần Thơ`, scope: `- Diện tích: 210 ha;\n- Mục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đang xin chủ trương lập Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 12, stt: `12`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp Long Thạnh`, loc: `Xã Thạnh Hoà, Thành phố Cần Thơ`, scope: `- Diện tích: 290 ha\n- Mục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đang xin chủ trương lập Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 13, stt: `13`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp Vĩnh Thạnh 2`, loc: `Xã Vĩnh Thạnh, xã Vĩnh Trinh, Thành phố Cần Thơ`, scope: `- Diện tích: Dự kiến 519 ha\n- Mục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đang xin chủ trương lập Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 14, stt: `14`, sector: `KCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng Khu công nghiệp Vĩnh Thạnh 3`, loc: `Xã Vĩnh Trinh, Thành phố Cần Thơ`, scope: `- Diện tích: 675 ha\n- Mục tiêu: Đầu tư xây dựng và kinh doanh kết cấu hạ tầng khu công nghiệp`, legal: `${LEGAL_3639_KCN}`, note: `Ban Quản lý các khu chế xuất và công nghiệp Cần Thơ đang xin chủ trương lập Quy hoạch phân khu tỷ lệ 1/2000` },
+      { id: 15, stt: `15 (Đợt 2: 1)`, sector: `KCN`, batch: `Đợt 2 (QĐ 3867)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Khu công nghiệp Mỹ Thanh`, loc: `Xã Vĩnh Hải, thành phố Cần Thơ`, scope: `Diện tích: Khoảng 217 ha\nMục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng khu công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Đã được UBND tỉnh Sóc Trăng (cũ) phê duyệt Đồ án Quy hoạch phân khu xây dựng tỷ lệ 1/2000 tại Quyết định số 3330/QĐ-UBND ngày 21/12/2023 (trong đó: Đất khu công nghiệp 217 ha; đất hạ tầng đối ngoại 4,61 ha).`, note: `Bổ sung theo QĐ 3867/QĐ-UBND ngày 03/8/2026 (Đợt 2)` },
+
+      // II. CCN (8 dự án)
+      { id: 16, stt: `1`, sector: `CCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Cụm công nghiệp Long Đức 1`, loc: `Xã Đại Ngãi, Thành phố Cần Thơ`, scope: `Dự kiến 54 ha (đất dân)\nMục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng cụm công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Đã được HĐND tỉnh Sóc Trăng (cũ) thông qua Danh mục dự án cần thu hồi đất tại Nghị quyết số 153/NQ-HĐND ngày 11/12/2020\n- Phù hợp Quy hoạch xây dựng được UBND tỉnh Sóc Trăng (cũ) phê duyệt tại Quyết định số 1792/QĐ-UBND ngày 23/7/2018 và Quyết định số 2923/QĐ-UBND ngày 20/11/2023 về việc phê duyệt điều chỉnh cục bộ Điều chỉnh, mở rộng Quy hoạch chung xây dựng thị trấn Đại Ngãi, huyện Long Phú, tỉnh Sóc Trăng (cũ) đến năm 2030.`, note: `` },
+      { id: 17, stt: `2`, sector: `CCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Cụm công nghiệp Long Đức 2`, loc: `Xã Đại Ngãi, Thành phố Cần Thơ`, scope: `Dự kiến diện tích: 69 ha (đất dân)\nMục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng cụm công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Đã được HĐND tỉnh Sóc Trăng (cũ) thông qua danh mục dự án cần thu hồi đất tại Nghị quyết số 153/NQ-HĐND ngày 11/12/2020\n- Phù hợp Quy hoạch xây dựng được UBND tỉnh Sóc Trăng (cũ) phê duyệt tại Quyết định số 1792/QĐ-UBND ngày 23/7/2018 và Quyết định số 2923/QĐ-UBND ngày 20/11/2023 về việc phê duyệt điều chỉnh cục bộ Điều chỉnh, mở rộng Quy hoạch chung xây dựng thị trấn Đại Ngãi, Huyện Long Phú, tỉnh Sóc Trăng (cũ) đến năm 2030.`, note: `` },
+      { id: 18, stt: `3`, sector: `CCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Cụm công nghiệp Tân Phước Hưng`, loc: `Xã Tân Phước Hưng, Thành phố Cần Thơ`, scope: `Dự kiến diện tích: 50 ha (đất dân)\nMục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng cụm công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Quyết định số 1597/QĐ-UBND ngày 08 tháng 12 năm 2021 của UBND huyện Phụng Hiệp về việc phê duyệt đồ án quy hoạch chi tiết xây dựng tỷ lệ 1/500 Cụm công nghiệp Tân Phước Hưng, huyện Phụng Hiệp, tỉnh Hậu Giang (cũ).\n- Dự án đã được HĐND tỉnh Hậu Giang (cũ) thông qua danh mục phải thu hồi đất tại Nghị quyết số 11/NQ-HĐND ngày 19/02/2025`, note: `` },
+      { id: 19, stt: `4`, sector: `CCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Cụm công nghiệp Phú Tân`, loc: `Xã Phú Hữu, Thành phố Cần Thơ`, scope: `- Dự kiến diện tích: 50 ha (đất dân)\n- Mục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng cụm công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Quyết định số 1954/QĐ-UBND ngày 31 tháng 3 năm 2023 của UBND huyện Châu Thành (tỉnh Hậu Giang cũ) về việc phê duyệt đồ án quy hoạch chi tiết xây dựng Cụm công nghiệp Phú Tân, huyện Châu Thành, tỉnh Hậu Giang;`, note: `` },
+      { id: 20, stt: `5`, sector: `CCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Cụm công nghiệp An Lạc Thôn 2`, loc: `Xã An Lạc Thôn, Thành phố Cần Thơ`, scope: `- Diện tích: Dự kiến 75 ha (đất nhà nước quản lý 15,74 ha; đất dân 6,15 ha)\n- Mục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng cụm công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Phù hợp Quy hoạch chung xây dựng huyện Kế Sách, tỉnh Sóc Trăng đến năm 2030 được UBND tỉnh Sóc Trăng phê duyệt tại Quyết định số 1994/QĐ-UBND ngày 08/8/2018 và Quyết định số 3528/QĐ-UBND ngày 10/12/2021`, note: `` },
+      { id: 21, stt: `6`, sector: `CCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Cụm công nghiệp Sóc Trăng`, loc: `Phường Sóc Trăng, Thành phố Cần Thơ`, scope: `- Diện tích: Dự kiến 55 ha (đất nhà nước quản lý)\n- Mục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng cụm công nghiệp`, legal: `- ${LEGAL_3639_KCN}`, note: `` },
+      { id: 22, stt: `7`, sector: `CCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Cụm công nghiệp Ngã Năm`, loc: `Phường Ngã Năm, Thành phố Cần Thơ`, scope: `- Diện tích: Dự kiến 44,88 ha (đã giao, cho thuê 14,33 ha; còn lại đất dân)\n- Mục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng cụm công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Đã được HĐND tỉnh Sóc Trăng thông qua Danh mục dự án cần thu hồi đất tại Nghị quyết số 27/NQ-HĐND ngày 21/3/2025\n- Phù hợp Quy hoạch chung xây dựng thị xã Ngã Năm, tỉnh Sóc Trăng đến năm 2035 được UBND tỉnh Sóc Trăng phê duyệt tại Quyết định số 3354/QĐ-UBND ngày 19/12/2018`, note: `` },
+      { id: 23, stt: `8`, sector: `CCN`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Đầu tư xây dựng và kinh doanh kết cấu hạ tầng kỹ thuật Cụm công nghiệp Vĩnh Phước`, loc: `Phường Vĩnh Phước, Thành phố Cần Thơ`, scope: `- Diện tích: Dự kiến 51 ha (đất dân)\n- Mục tiêu: Đầu tư xây dựng và kinh doanh cơ sở hạ tầng cụm công nghiệp`, legal: `- ${LEGAL_3639_KCN}\n- Phù hợp Quy hoạch sử dụng đất đến năm 2030 của thị xã Vĩnh Châu được UBND tỉnh Sóc Trăng phê duyệt tại Quyết định số 1071/QĐ-UBND ngày 28/4/2023`, note: `` },
+
+      // III. Năng lượng (6 dự án)
+      { id: 24, stt: `1`, sector: `NANG_LUONG`, batch: `Đợt 1 (QĐ 2509)`, name: `Điện gió Sao Mai 1`, loc: `Xã Xà Phiên, Thành phố Cần Thơ`, scope: `Quy mô: 100 MW\nMục tiêu: Đầu tư xây dựng nhà máy điện gió Sao Mai 1 nhằm khai thác hiệu quả tiềm năng năng lượng gió, cung cấp nguồn điện sạch, góp phần đảm bảo an ninh năng lượng và thúc đẩy phát triển kinh tế xanh, bền vững cho khu vực`, legal: `- ${LEGAL_1509_DIEN}\n- Dự án nằm trên địa bàn có điều kiện kinh tế - xã hội đặc biệt khó khăn theo Quyết định 2914/QĐ-UBND ngày 08/12/2025 của UBND thành phố Cần Thơ.`, note: `` },
+      { id: 25, stt: `2`, sector: `NANG_LUONG`, batch: `Đợt 1 (QĐ 2509)`, name: `Nhà máy Điện gió Long Mỹ 1`, loc: `Xã Vĩnh Viễn, xã Lương Tâm, Thành phố Cần Thơ`, scope: `Diện tích: 13,63 ha\nMục tiêu: Đầu tư xây dựng nhà máy điện gió Long Mỹ 1 nhằm khai thác hiệu quả tiềm năng năng lượng gió, cung cấp nguồn điện sạch, góp phần đảm bảo an ninh năng lượng và thúc đẩy phát triển kinh tế xanh, bền vững cho khu vực`, legal: `- Quyết định số 262/QĐ-TTg ngày 01/4/2024 của Thủ tướng Chính phủ phê duyệt Kế hoạch thực hiện Quy hoạch phát triển điện lực quốc gia thời kỳ 2021 – 2030, tầm nhìn đến năm 2050\n- Phương án phát triển hạ tầng cấp điện thành phố Cần Thơ thời kỳ 2021-2030, tầm nhìn đến năm 2050 (Phụ lục X) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.`, note: `` },
+      { id: 26, stt: `3`, sector: `NANG_LUONG`, batch: `Đợt 1 (QĐ 2509)`, name: `Nhà máy điện sinh khối Sóc Trăng (giai đoạn 1)`, loc: `Xã Đại Ngãi, Thành phố Cần Thơ`, scope: `Quy mô: 8 MW (giai đoạn 1)\nMục tiêu: Đầu tư xây dựng nhà máy điện sinh khối nhằm khai thác, tận dụng phế phụ phẩm nông nghiệp, góp phần đảm bảo an ninh năng lượng quốc gia và thúc đẩy phát triển kinh tế - xã hội địa phương`, legal: `- ${LEGAL_1509_DIEN}`, note: `` },
+      { id: 27, stt: `4`, sector: `NANG_LUONG`, batch: `Đợt 1 (QĐ 2509)`, name: `Điện mặt trời Sao Mai 1`, loc: `Xã Xà Phiên, Thành phố Cần Thơ`, scope: `Quy mô: 50 MW\nMục tiêu: Đầu tư xây dựng nhà máy điện mặt trời nhằm khai thác hiệu quả tiềm năng năng lượng mặt trời, cung cấp nguồn điện sạch, góp phần đảm bảo an ninh năng lượng và thúc đẩy phát triển kinh tế - xã hội địa phương`, legal: `- ${LEGAL_1509_DIEN}`, note: `Sở Tài chính, Sở Nông nghiệp và Môi trường hoàn thiện phân bổ chỉ tiêu sử dụng đất trong Quy hoạch thành phố Cần Thơ thời kỳ 2021-2030` },
+      { id: 28, stt: `5`, sector: `NANG_LUONG`, batch: `Đợt 1 (QĐ 2509)`, name: `Nhà máy điện mặt trời Hồ Nước Ngọt`, loc: `Xã Vĩnh Tường, Thành phố Cần Thơ`, scope: `Quy mô: 20 MW\nMục tiêu: Đầu tư xây dựng nhà máy điện mặt trời xã Vĩnh Tường nhằm khai thác hiệu quả tiềm năng năng lượng mặt trời, cung cấp nguồn điện sạch, góp phần đảm bảo an ninh năng lượng và thúc đẩy phát triển kinh tế - xã hội địa phương`, legal: `- ${LEGAL_1509_DIEN}\n- Dự án nằm trên địa bàn có điều kiện kinh tế - xã hội đặc biệt khó khăn theo Quyết định 2914/QĐ-UBND ngày 08/12/2025 của UBND thành phố Cần Thơ.`, note: `Sở Tài chính, Sở Nông nghiệp và Môi trường hoàn thiện phân bổ chỉ tiêu sử dụng đất trong Quy hoạch thành phố Cần Thơ thời kỳ 2021-2030` },
+      { id: 29, stt: `6`, sector: `NANG_LUONG`, batch: `Đợt 1 (QĐ 2509)`, name: `Điện mặt trời phân trường Thạnh Trị`, loc: `Xã Tân Long, Thành phố Cần Thơ`, scope: `Quy mô: 50 MW\nMục tiêu: Đầu tư xây dựng nhà máy điện mặt trời nhằm khai thác hiệu quả tiềm năng năng lượng mặt trời tại khu vực, cung cấp nguồn điện sạch, góp phần đảm bảo an ninh năng lượng quốc gia và thúc đẩy phát triển kinh tế - xã hội địa phương`, legal: `- ${LEGAL_1509_DIEN}`, note: `Sở Tài chính, Sở Nông nghiệp và Môi trường hoàn thiện phân bổ chỉ tiêu sử dụng đất trong Quy hoạch thành phố Cần Thơ thời kỳ 2021-2030` },
+
+      // IV. Xử lý chất thải và công viên nghĩa trang tập trung (3 dự án)
+      { id: 30, stt: `1`, sector: `CHAT_THAI`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án đầu tư xây dựng Nhà máy xử lý chất thải rắn sinh hoạt bằng công nghệ đốt rác phát điện (giai đoạn 1)`, loc: `Xã Mỹ Hương, Thành phố Cần Thơ`, scope: `Dự kiến: 05 ha (đất nhà nước quản lý)\nQuy mô: công suất xử lý 500-700 tấn rác/ngày đêm; công suất phát điện tối đa 16MW\nMục tiêu: Xử lý chất thải hiệu quả, giúp bảo vệ môi trường và sản xuất năng lượng từ việc tiêu hủy chất thải bằng công nghệ đốt rác tiên tiến.`, legal: `- Phù hợp Kế hoạch thực hiện Quy hoạch điện VIII đã được Thủ Tướng Chính phủ phê duyệt tại Quyết định số 262/QĐ-TTg ngày 01/4/2024.\n- Phù hợp Quyết định số 3545/QĐ-UBND, ngày 09/12/2019 của UBND tỉnh Sóc Trăng (cũ) về việc phê duyệt Điều chỉnh cục bộ quy hoạch chi tiết xây dựng Khu xử lý rác thải thành phố Sóc Trăng và các vùng lân cận tỉnh Sóc Trăng, tỷ lệ 1/500\n- Đã được Ủy ban nhân dân tỉnh Sóc Trăng (cũ) phê duyệt Phương án đấu giá quyền sử dụng đất tại Quyết định số 1702/QĐ-UBND, ngày 27/6/2025 (tại thửa đất số 1003 tờ bản đồ số 3)\n- Danh mục các công trình xử lý chất thải, nghĩa trang thành phố Cần Thơ thời kỳ 2021-2030, tầm nhìn đến năm 2050 (Phụ lục XIV) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.`, note: `` },
+      { id: 31, stt: `2`, sector: `CHAT_THAI`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu xử lý chất thải rắn Thới Lai`, loc: `Xã Trường Xuân, Thành phố Cần Thơ`, scope: `Diện tích: 15 ha (đất nhà nước quản lý)\nMục tiêu: việc triển khai dự án góp phần xây dựng thành phố Cần Thơ hướng đến đô thị sinh thái thông qua áp dụng công nghệ xử lý chất thải hiện đại đã triển khai thực tế, có hiệu quả tại Việt Nam hoặc trên thế giới; đảm bảo yêu cầu đồng bộ, tiên tiến, đảm bảo vệ sinh môi trường theo quy định.`, legal: `- Phù hợp Quy hoạch phân khu xây dựng tỷ lệ 1/2.000 Khu xử lý chất thải rắn huyện Thới Lai theo Quyết định số 2787/QĐ-UBND ngày 06/9/2016 của UBND thành phố Cần Thơ (cũ).\n- Quyết định số 1500/QĐ-UBND ngày 16/6/2025 của UBND thành phố về việc phê duyệt thông tin dự án Khu xử lý chất thải rắn huyện Thới Lai (Nhà máy xử lý rác sinh hoạt số 2 Cần Thơ)\n- Danh mục các công trình xử lý chất thải, nghĩa trang thành phố Cần Thơ thời kỳ 2021-2030, tầm nhìn đến năm 2050 (Phụ lục XIV) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.`, note: `` },
+      { id: 32, stt: `3`, sector: `CHAT_THAI`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Nghĩa trang trung tâm`, loc: `Khu vực Thới Lai, Thành phố Cần Thơ`, scope: `Diện tích: 100-300ha\nMục tiêu: Xây dựng công viên nghĩa trang hiện đại, văn minh, có hệ thống hạ tầng đồng bộ, đảm bảo đáp ứng nhu cầu mai táng lâu dài và quy tập, di dời nghĩa trang, phần mộ trên địa bàn thành phố; bảo vệ môi trường sinh thái; sử dụng đất tiết kiệm, hiệu quả; kết hợp cảnh quan xanh, dịch vụ tâm linh và hạ tầng đồng bộ, góp phần phát triển đô thị bền vững.`, legal: `Danh mục các công trình xử lý chất thải, nghĩa trang thành phố Cần Thơ thời kỳ 2021-2030, tầm nhìn đến năm 2050 (Phụ lục XIV) ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.\nThuộc danh mục dự án thu hút đầu tư vào thành phố Cần Thơ giai đoạn 2021-2025, định hướng đến 2030 tại Quyết định số 2942/QĐ-UBND ngày 07/12/2022 của UBND Thành phố Cần Thơ cũ`, note: `${NOTE_DAU_THAU_NNMT}` },
+
+      // V. Đô thị - nhà ở (39 dự án: 37 đợt 1 + 2 đợt 2)
+      { id: 33, stt: `1`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Phường 4 - Khu 02, thành phố Sóc Trăng, tỉnh Sóc Trăng đối với phần đất chưa giải phóng mặt bằng (lựa chọn nhà đầu tư theo hình thức đấu thầu)`, loc: `Phường Phú Lợi, Thành phố Cần Thơ`, scope: `- Diện tích: 45,24 ha (đất dân)\n- Mục tiêu: Đầu tư xây dựng khu đô thị mới có hạ tầng kỹ thuật và hạ tầng xã hội đồng bộ theo tiêu chí đô thị mới, thông minh của thành phố Sóc Trăng; góp phần phát triển khu đô thị trung tâm; đáp ứng nhu cầu về nhà ở, nhà ở xã hội, thương mại và dịch vụ của nhân dân. Phù hợp với định hướng phát triển đô thị theo quy hoạch chung của thành phố Sóc Trăng`, legal: `- Quyết định số 3648/QĐ-UBND ngày 20/12/2019 của UBND tỉnh Sóc Trăng về việc phê duyệt quy hoạch chi tiết Khu đô thị mới Phường 4 - Khu 02, thành phố Sóc Trăng, tỉnh Sóc Trăng, tỷ lệ 1/500\n- Quyết định số 693/QĐ-UBND ngày 11/3/2022 của UBND tỉnh Sóc Trăng về việc chấp thuận chủ trương đầu tư\n- ${LEGAL_293}`, note: `` },
+      { id: 34, stt: `2`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu nhà ở thương mại - dịch vụ Phường 1, Phường 2`, loc: `Phường Vĩnh Châu, Thành phố Cần Thơ`, scope: `Diện tích dự kiến: khoảng 43,64 ha (đất nhà nước quản lý)\nMục tiêu: hình thành khu chức năng đơn vị ở của đô thị, có sức lan tỏa thúc đẩy đô thị phát triển, gồm tổ hợp các công trình nhà ở thương mại, dịch vụ du lịch nghỉ dưỡng, công trình công cộng, văn hóa, công viên cây xanh`, legal: `- Dự án phù hợp Quyết định phê duyệt điều chỉnh Quy hoạch chi tiết xây dựng Khu nhà ở Thương mại - Dịch vụ Phường 1 và Phường 2, thị xã Vĩnh Châu, tỉnh Sóc Trăng (cũ), tỷ lệ 1/500 tại Quyết định số 288/QĐ-UBND ngày 14/2/2025 của UBND thị xã Vĩnh Châu, tỉnh Sóc Trăng (cũ)\n- Quyết định số 1175/QĐ-UBND ngày 19/5/2025 của UBND tỉnh Sóc Trăng phê duyệt kế hoạch, danh mục 10 thửa đất thực hiện đấu giá quyền sử dụng đất trên địa bàn tỉnh Sóc Trăng năm 2025`, note: `- Phê duyệt thông tin dự án\n- UBND phường Vĩnh Châu chủ trì xây dựng Phương án đấu giá trình cơ quan có thẩm quyền phê duyệt` },
+      { id: 35, stt: `3`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới 927C - Khu 1`, loc: `Xã Châu Thành, xã Phú Hữu, Thành phố Cần Thơ`, scope: `Diện tích: 279,21 ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu đô thị có tính chất hiện đại, kết hợp thương mại dịch vụ với hệ thống hạ tầng kỹ thuật đồng bộ.`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_293}\n- Quyết định số 5899/QĐ-UBND ngày 29/11/2024 của UBND huyện Châu Thành (tỉnh Hậu Giang cũ) về việc phê duyệt Đồ án quy hoạch chi tiết xây dựng (tỷ lệ 1/500) Khu đô thị mới 927C, huyện Châu Thành, tỉnh Hậu Giang (nay là xã Châu Thành và xã Phú Hữu, thành phố Cần Thơ)`, note: `` },
+      { id: 36, stt: `4`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới 927C - Khu 2`, loc: `Xã Phú Hữu, Thành phố Cần Thơ`, scope: `Diện tích: 204,5 ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu đô thị có tính chất hiện đại, kết hợp thương mại dịch vụ với hệ thống hạ tầng kỹ thuật đồng bộ.`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_293}\n- Quyết định số 5899/QĐ-UBND ngày 29/11/2024 của UBND huyện Châu Thành (tỉnh Hậu Giang cũ) về việc phê duyệt Đồ án quy hoạch chi tiết xây dựng (tỷ lệ 1/500) Khu đô thị mới 927C, huyện Châu Thành, tỉnh Hậu Giang (nay là xã Châu Thành và xã Phú Hữu, thành phố Cần Thơ)`, note: `Sở Xây dựng đang rà soát, tham mưu thông tin dự án` },
+      { id: 37, stt: `5`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới 927C - Khu 3`, loc: `Xã Phú Hữu, Thành phố Cần Thơ`, scope: `Diện tích: 173,43 ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu đô thị có tính chất hiện đại, kết hợp thương mại dịch vụ với hệ thống hạ tầng kỹ thuật đồng bộ.`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_293}\n- Quyết định số 5899/QĐ-UBND ngày 29/11/2024 của UBND huyện Châu Thành (tỉnh Hậu Giang cũ) về việc phê duyệt Đồ án quy hoạch chi tiết xây dựng (tỷ lệ 1/500) Khu đô thị mới 927C, huyện Châu Thành, tỉnh Hậu Giang (nay là xã Châu Thành và xã Phú Hữu, thành phố Cần Thơ)`, note: `` },
+      { id: 38, stt: `6`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới số 1`, loc: `Phường Hưng Phú, Thành phố Cần Thơ`, scope: `Diện tích: 88,5 ha (đất dân)\n* Vị trí CR-1A (lô 1A): 69,9 ha\n* Vị trí CR-1B (lô 7B): 18,6 ha\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}\n- ${LEGAL_293}`, note: `- ${NOTE_HOAN_THIEN_QH}\n- ${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 39, stt: `7`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới số 6`, loc: `Phường Hưng Phú, Thành phố Cần Thơ`, scope: `Diện tích: 33 ha (đất dân) - Vị trí lô 14B thuộc phân khu 9, Quận Cái Răng (nay là phường Hưng Phú)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}\n- ${LEGAL_293}`, note: `- ${NOTE_HOAN_THIEN_QH}\n- ${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 40, stt: `8`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới số 7`, loc: `Phường Hưng Phú, Thành phố Cần Thơ`, scope: `Diện tích: 85,8 ha (đất dân) - Vị trí lô số 16A, thuộc phân khu 4 và 9 Quận Cái Răng (nay là phường Hưng Phú)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}\n- ${LEGAL_293}`, note: `- ${NOTE_HOAN_THIEN_QH}\n- ${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 41, stt: `9`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Phường Phú Thứ, Quận Cái Răng (cũ)`, loc: `Phường Hưng Phú, Thành phố Cần Thơ`, scope: `Diện tích: 48,7 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}\n- ${LEGAL_293}`, note: `- ${NOTE_HOAN_THIEN_QH}\n- ${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 42, stt: `10`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới - Khu 3 (Lô số 14A)`, loc: `Phường Hưng Phú, Thành phố Cần Thơ`, scope: `Diện tích: 51,32 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}\n- Quy hoạch chi tiết xây dựng 1/2000 Khu đô thị Nam Cần Thơ, Quận Cái Răng, Thành phố Cần Thơ\n- ${LEGAL_293}`, note: `${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 43, stt: `11`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Nam Cần Thơ`, loc: `Phường Hưng Phú, Thành phố Cần Thơ`, scope: `Quy mô: 99,86 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}\n- Đồ án điều chỉnh Quy hoạch phân khu xây dựng tỷ lệ 1/2.000 Khu đô thị Nam Cần Thơ, Quận Cái Răng, thành phố Cần Thơ\n- ${LEGAL_293}`, note: `${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 44, stt: `12`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Thốt Nốt 2`, loc: `Phường Thốt Nốt và Phường Trung Nhứt, Thành phố Cần Thơ`, scope: `Diện tích: 70 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- Đồ án quy hoạch phân khu tỷ lệ 1/5000 quận Thốt Nốt, thành phố Cần Thơ đến năm 2030, tầm nhìn đến năm 2050 (Quyết định số 1452/QĐ-UBND ngày 21/7/2020 và Quyết định số 3074/QĐ-UBND ngày 26/12/2024 của UBND thành phố Cần Thơ)\n- ${LEGAL_293}`, note: `${NOTE_HOAN_THIEN_QH}\n${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 45, stt: `13`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới rạch Cái Nai`, loc: `Phường Cái Răng và Phường Phú Thứ, Thành phố Cần Thơ`, scope: `Diện tích: 200 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}\n- ${LEGAL_293}`, note: `${NOTE_HOAN_THIEN_QH}\n${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 46, stt: `14`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới số 8`, loc: `Phường Cái Răng, Thành phố Cần Thơ`, scope: `Diện tích: 37,4 ha (đất dân) - thuộc phân khu 11 Quận Cái Răng (cũ)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}\n- ${LEGAL_293}`, note: `${NOTE_HOAN_THIEN_QH}\n${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 47, stt: `15`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới, cảng, logistic thuộc phường Thốt Nốt`, loc: `Phường Thốt Nốt, Thành phố Cần Thơ`, scope: `Diện tích: 181,87 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1452}\n- ${LEGAL_293}`, note: `${NOTE_HOAN_THIEN_QH}\n${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 48, stt: `16`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Thốt Nốt 3`, loc: `Phường Thốt Nốt, Thành phố Cần Thơ`, scope: `Diện tích: 48,8 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1452}\n- ${LEGAL_293}`, note: `${NOTE_HOAN_THIEN_QH}\n${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 49, stt: `17`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Thốt Nốt 4`, loc: `Phường Thốt Nốt, Thành phố Cần Thơ`, scope: `Diện tích: 29,2 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1452}\n- ${LEGAL_293}`, note: `${NOTE_HOAN_THIEN_QH}\n${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 50, stt: `18`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Thốt Nốt 5`, loc: `Phường Thốt Nốt, Thành phố Cần Thơ`, scope: `Diện tích: 45 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1452}\n- ${LEGAL_293}`, note: `${NOTE_HOAN_THIEN_QH}\n${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 51, stt: `19`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị du lịch nghỉ dưỡng Mekong`, loc: `Các xã: Châu Thành, Phú Hữu, Đông Phước, Thạnh Hòa, Thành phố Cần Thơ`, scope: `Diện tích: 2.945,12 ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu đô thị có tính chất hiện đại, kết hợp thương mại dịch vụ với hệ thống hạ tầng kỹ thuật đồng bộ.`, legal: `- Thuộc Danh mục chương trình, dự án ưu tiên đầu tư thời kỳ 2021 - 2030, tầm nhìn đến năm 2050 ban hành kèm theo Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.\n- ${LEGAL_293}\n- Quy hoạch phân khu tỷ lệ 1/2000 tại Quyết định số 1087/QĐ-UBND ngày 19/3/2026 của UBND thành phố`, note: `` },
+      { id: 52, stt: `20`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới sông Mái Dầm`, loc: `Xã Châu Thành, Thành phố Cần Thơ`, scope: `Diện tích: Khoảng 139,97 ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu đô thị có tính chất hiện đại, kết hợp thương mại dịch vụ với hệ thống hạ tầng kỹ thuật đồng bộ.`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_293}\n- Quyết định số 4981/QĐ-UBND ngày 31/10/2022 của UBND huyện Châu Thành (tỉnh Hậu Giang cũ) về việc phê duyệt Đồ án quy hoạch chi tiết xây dựng (tỷ lệ 1/500) Khu đô thị mới sông Mái Dầm, thị trấn Mái Dầm, huyện Châu Thành, tỉnh Hậu Giang (nay là xã Châu Thành, thành phố Cần Thơ)`, note: `${NOTE_DIA_PHUONG_DAU_THAU}` },
+      { id: 53, stt: `21`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Xã Đông Thuận, Huyện Thới Lai (cũ)`, loc: `Xã Đông Thuận, Thành phố Cần Thơ`, scope: `Diện tích: Dưới 300 ha (đất dân)\nMục tiêu: Cung cấp nhà ở và các dịch vụ cao cấp cho người lao động, chuyên gia trong khu công nghiệp Cờ Đỏ - Thới Lai và các đối tượng có nhu cầu khác`, legal: `- ${LEGAL_3639_DOTHI}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- Sở Xây dựng, Ban Quản lý dự án đầu tư xây dựng công trình dân dụng và công nghiệp lập Quy hoạch phân khu` },
+      { id: 54, stt: `22`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Phường Phước Thới, Quận Ô Môn (cũ)`, loc: `Phường Phước Thới, Thành phố Cần Thơ`, scope: `Diện tích: 100 ha (đất dân)\nMục tiêu: Cung cấp nhà ở và các dịch vụ cao cấp cho người lao động, chuyên gia trong khu công nghiệp công nghệ cao Ô Môn và các đối tượng có nhu cầu khác`, legal: `- ${LEGAL_3639_DOTHI}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 55, stt: `23`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới 2 bên đường Võ Văn Kiệt (khu 1)`, loc: `Phường Long Tuyền, Thành phố Cần Thơ`, scope: `Diện tích: khoảng 270 ha (đất dân)\nMục tiêu: Đầu tư xây dựng: các nhóm nhà ở, các công trình dịch vụ - công cộng, công trình hỗn hợp, công viên - cây xanh kết hợp dịch vụ vui chơi giải trí, mặt nước và hệ thống hạ tầng đồng bộ đáp ứng nhu cầu dân cư đô thị.`, legal: `- ${LEGAL_3639_DOTHI}\n- Quyết định số 124/QĐ-UBND ngày 19/01/2021 của UBND thành phố về việc phê duyệt Đồ án quy hoạch phân khu tỷ lệ 1/5000 Quận Bình Thủy, thành phố Cần Thơ, đến năm 2030, tầm nhìn đến năm 2050\n- Nghị quyết số 22/NQ-HĐND ngày 29 tháng 4 năm 2026 của Hội đồng nhân dân thành phố Cần Thơ thông qua Danh mục các khu đất thực hiện đấu thầu dự án đầu tư có sử dụng đất trên địa bàn thành phố Cần Thơ (đợt 2)`, note: `- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 56, stt: `24`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới 2 bên đường Võ Văn Kiệt (khu 2)`, loc: `Phường Long Tuyền, Thành phố Cần Thơ`, scope: `Diện tích: Khoảng 249 ha (đất dân)\nMục tiêu: Đầu tư xây dựng: các nhóm nhà ở, các công trình dịch vụ - công cộng, công trình hỗn hợp, công viên - cây xanh kết hợp dịch vụ vui chơi giải trí, mặt nước và hệ thống hạ tầng đồng bộ đáp ứng nhu cầu dân cư đô thị.`, legal: `- ${LEGAL_3639_DOTHI}\n- Quyết định số 124/QĐ-UBND ngày 19/01/2021 của UBND thành phố về việc phê duyệt Đồ án quy hoạch phân khu tỷ lệ 1/5000 Quận Bình Thủy, thành phố Cần Thơ, đến năm 2030, tầm nhìn đến năm 2050\n- Nghị quyết số 22/NQ-HĐND ngày 29 tháng 4 năm 2026 của Hội đồng nhân dân thành phố Cần Thơ thông qua Danh mục các khu đất thực hiện đấu thầu dự án đầu tư có sử dụng đất trên địa bàn thành phố Cần Thơ (đợt 2)`, note: `- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 57, stt: `25`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới 2 bên đường Võ Văn Kiệt (khu 3)`, loc: `Phường Long Tuyền và Phường Bình Thủy, Thành phố Cần Thơ`, scope: `Diện tích: Khoảng 300 ha (đất dân)\nMục tiêu: Đầu tư xây dựng: các nhóm nhà ở, các công trình dịch vụ - công cộng, công trình hỗn hợp, công viên - cây xanh kết hợp dịch vụ vui chơi giải trí, mặt nước và hệ thống hạ tầng đồng bộ đáp ứng nhu cầu dân cư đô thị.`, legal: `- ${LEGAL_3639_DOTHI}\n- Quyết định số 124/QĐ-UBND ngày 19/01/2021 của UBND thành phố về việc phê duyệt Đồ án quy hoạch phân khu tỷ lệ 1/5000 Quận Bình Thủy, thành phố Cần Thơ, đến năm 2030, tầm nhìn đến năm 2050\n- Nghị quyết số 22/NQ-HĐND ngày 29 tháng 4 năm 2026 của Hội đồng nhân dân thành phố Cần Thơ thông qua Danh mục các khu đất thực hiện đấu thầu dự án đầu tư có sử dụng đất trên địa bàn thành phố Cần Thơ (đợt 2)`, note: `- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 58, stt: `26`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Phường An Bình`, loc: `Phường An Bình, Thành phố Cần Thơ`, scope: `Diện tích: 216,03 ha (đất dân)\nMục tiêu: Phát triển khu đô thị mới có hạ tầng đồng bộ`, legal: `- ${LEGAL_3639_DOTHI}\n- Quyết định số 2813/QĐ-UBND ngày 08/12/2020 của UBND thành phố về việc phê duyệt Đồ án quy hoạch phân khu tỷ lệ 1/5000 Quận Ninh Kiều, thành phố Cần Thơ đến năm 2030, tầm nhìn đến năm 2050`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 59, stt: `27`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Thường Thạnh`, loc: `Phường Cái Răng, Thành phố Cần Thơ`, scope: `Quy mô: 42,2 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 60, stt: `28`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới phía Nam Quốc lộ 91 (đoạn từ rạch Ông Tành đến rạch Tắc Ông Thục), Phường Châu Văn Liêm, Quận Ô Môn (cũ)`, loc: `Phường Ô Môn, Thành phố Cần Thơ`, scope: `Diện tích: 41,75 ha (đất dân)\nMục tiêu: Khu đất dân cư hiện hữu tự cải tạo và dịch vụ thương mại. Công trình thương mại - dịch vụ; Khu nhà ở; hạ tầng xã hội; hạ tầng kỹ thuật`, legal: `- ${LEGAL_3639_DOTHI}\n- Quyết định số 690/QĐ-UBND ngày 19/3/2025 của UBND thành phố Cần Thơ phê duyệt Kế hoạch sử dụng đất năm 2025 quận Ô Môn\n- Quyết định số 2045/QĐ-UBND ngày 11/9/2006 của UBND quận Ô Môn phê duyệt Đồ án quy hoạch chi tiết 1/500`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 61, stt: `29`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Ô Môn 1`, loc: `Phường Phước Thới, Thành phố Cần Thơ`, scope: `Diện tích: 158,57 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 62, stt: `30`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Ô Môn 2`, loc: `Phường Phước Thới, Thành phố Cần Thơ`, scope: `Diện tích: 69,55 ha (đất dân)\nMục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 63, stt: `31`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu Đô thị mới Phường Trường Lạc, Quận Ô Môn (cũ) - Khu 1`, loc: `Phường Phước Thới, Thành phố Cần Thơ`, scope: `Diện tích: 255 ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu đô thị mới hiện đại kết hợp khu thể thao, giải trí, nghỉ dưỡng, khu nhà hàng, khu dịch vụ, nhà điều hành, sân đường, cây xanh, cảnh quan và các khu chức năng khác đạt tiêu chuẩn quốc tế.`, legal: `- ${LEGAL_3639_DOTHI}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 64, stt: `32`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu Đô thị mới Phường Trường Lạc, Quận Ô Môn (cũ) - Khu 2`, loc: `Phường Phước Thới, Thành phố Cần Thơ`, scope: `Diện tích: 245 ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu đô thị mới hiện đại kết hợp khu thể thao, giải trí, nghỉ dưỡng, khu nhà hàng, khu dịch vụ, nhà điều hành, sân đường, cây xanh, cảnh quan và các khu chức năng khác đạt tiêu chuẩn quốc tế.`, legal: `- ${LEGAL_3639_DOTHI}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 65, stt: `33`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu Đô thị mới, Xã Trường Xuân, Trường Xuân A Huyện Thới Lai (cũ)`, loc: `Xã Trường Xuân, Thành phố Cần Thơ`, scope: `Diện tích: 250 - 490 ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu đô thị mới hiện đại kết hợp khu thể thao, giải trí, nghỉ dưỡng, khu nhà hàng, khu dịch vụ đạt chất lượng quốc tế, nhà điều hành, sân đường, cây xanh, cảnh quan và các khu chức năng khác đạt tiêu chuẩn quốc tế.`, legal: `- ${LEGAL_3639_DOTHI}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 66, stt: `34`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới sinh thái Giàn Gừa`, loc: `Xã Nhơn Ái, Thành phố Cần Thơ`, scope: `- Diện tích: 69,26 ha\n- Mục tiêu: Đầu tư xây dựng khu đô thị mới sinh thái có chức năng phục vụ hỗn hợp, đồng bộ hệ thống hạ tầng kỹ thuật, hạ tầng xã hội với nhà ở theo quy định pháp luật`, legal: `- ${LEGAL_3639_DOTHI}\n- Quyết định số 2091/QĐ-UBND ngày 13/6/2025 của UBND huyện Phong Điền (cũ) phê duyệt Đồ án Điều chỉnh quy hoạch chung xây dựng xã Nhơn Nghĩa (nay là Xã Nhơn Ái, Thành phố Cần Thơ)`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 67, stt: `35`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Nam Sông Hậu`, loc: `Xã Long Phú, Thành phố Cần Thơ`, scope: `- Diện tích: 45,92 ha. Trong đó: Đất nhà nước quản lý 14,1 ha; còn lại đất dân\n- Mục tiêu: Đầu tư khu đô thị - hành chính hiện đại, phù hợp với định hướng phát triển và đáp ứng tiêu chí đô thị loại IV trong tương lai. Là khu trung tâm thương mại, dịch vụ kết hợp ở, phục vụ các hoạt động kinh doanh.`, legal: `- ${LEGAL_3639_DOTHI}\n- Quyết định số 162/QĐ-UBND ngày 27/5/2021 của UBND huyện Long Phú về phê duyệt đồ án quy hoạch chi tiết xây dựng khu đô thị mới Nam Sông Hậu, huyện Long Phú, tỉnh Sóc Trăng (cũ) tỷ lệ 1/500.\n- Quyết định số 3755/QĐ-UBND ngày 21/12/2021 của UBND tỉnh Sóc Trăng (cũ) về phê duyệt Kế hoạch phát triển nhà ở;\n- Quyết định số 4067/QĐ-UBND ngày 24/12/2020 của UBND tỉnh Sóc Trăng (cũ) về Chương trình phát triển đô thị;`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 68, stt: `36`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới (Khu CR5)`, loc: `Phường Cái Răng, Thành phố Cần Thơ`, scope: `- Diện tích: 49,8 ha\n- Mục tiêu: Đầu tư xây dựng khu đô thị mới hiện đại, đồng bộ hệ thống hạ tầng kỹ thuật và hạ tầng xã hội`, legal: `- ${LEGAL_3639_DOTHI}\n- ${LEGAL_1237}`, note: `- ${NOTE_DAU_THAU_NNMT}\n- ${NOTE_HOAN_THIEN_QH}` },
+      { id: 69, stt: `37`, sector: `DO_THI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị mới Phường Châu Văn Liêm, Quận Ô Môn (cũ)`, loc: `Phường Ô Môn, Thành phố Cần Thơ`, scope: `- Diện tích: 21,56 ha, trong đó: + Đất nhà nước quản lý 5,04 ha + Đất dân 16,52 ha.\n- Mục tiêu: ${MUCTIEU_DOTHI_MAU}`, legal: `- ${LEGAL_3639_DOTHI}\n- Quyết định số 4733/QĐ-UBND ngày 01/12/2020 của UBND quận Ô Môn phê duyệt Đồ án quy hoạch chi tiết 1/500\n- Thuộc quy hoạch chi tiết tỷ lệ 1/2000 Mở rộng Trung tâm Quận Ô Môn được giới hạn bởi: khu dân cư hiện hữu cặp rạch Tắc Ông Thục; rạch Ông Tành; Khu hành chính Quận và Quốc lộ 91; đường Châu Văn Liêm và rạch cây Me (nay là Phường Ô Môn)`, note: `${NOTE_DAU_THAU_NNMT}` },
+      { id: 70, stt: `38 (Đợt 2: 1)`, sector: `DO_THI`, batch: `Đợt 2 (QĐ 3867)`, name: `Dự án Khu đô thị mới và Tái định cư Khu công nghiệp Sông Hậu - giai đoạn 2, huyện Châu Thành, tỉnh Hậu Giang (nay thuộc xã Phú Hữu, thành phố Cần Thơ)`, loc: `Xã Phú Hữu, thành phố Cần Thơ`, scope: `Diện tích: Khoảng 175ha (đất dân)\nMục tiêu: Đầu tư xây dựng khu nhà ở và hệ thống công trình dịch vụ, tiện ích công cộng nhằm đáp ứng nhu cầu về chỗ ở, sinh hoạt, an sinh và nâng cao chất lượng đời sống cho người lao động làm việc tại Khu công nghiệp Sông Hậu 2 và các khu công nghiệp lân cận; góp phần thực hiện phương án phát triển nhà ở công nhân theo quy hoạch, bảo đảm điều kiện thu hút, ổn định nguồn nhân lực phục vụ phát triển công nghiệp của địa phương.`, legal: `- Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.\n- Phù hợp Quy hoạch sử dụng đất thời kỳ 2021 - 2030 huyện Châu Thành, tỉnh Hậu Giang được UBND tỉnh Hậu Giang (cũ) phê duyệt tại Quyết định số 455/QĐ-UBND ngày 18 tháng 3 năm 2025\n- Phù hợp Quy hoạch chung xây dựng xã Phú Hữu, huyện Châu Thành, tỉnh Hậu Giang đến năm 2030 được UBND huyện Châu Thành, tỉnh Hậu Giang (cũ) phê duyệt tại Quyết định số 2574/QĐ-UBND ngày 21 tháng 4 năm 2023\n- Phù hợp Chương trình phát triển nhà ở trên địa bàn tỉnh Hậu Giang đến năm 2025 và định hướng đến năm 2030 được phê duyệt tại Quyết định số 357/QĐ-UBND ngày 02 tháng 3 năm 2021 của Ủy ban nhân dân tỉnh Hậu Giang (cũ)`, note: `Bổ sung theo QĐ 3867/QĐ-UBND ngày 03/8/2026 (Đợt 2)` },
+      { id: 71, stt: `39 (Đợt 2: 2)`, sector: `DO_THI`, batch: `Đợt 2 (QĐ 3867)`, name: `Dự án Khu đô thị mới I, phường III (nay phường Vị Thanh)`, loc: `Phường Vị Thanh, thành phố Cần Thơ`, scope: `- Diện tích: Khoảng 44,89 ha\n- Mục tiêu: Xây dựng khu dân cư, thương mại, giáo dục hiện đại, đồng bộ về hạ tầng, hạ tầng xã hội`, legal: `- Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.\n- Phù hợp đồ án quy hoạch chi tiết Khu đô thị mới 1, phường III, thành phố Vị Thanh, tỉnh Hậu Giang (cũ) Quyết định số 3459/QĐ-UBND ngày 04 tháng 8 năm 2022 của Ủy ban nhân thành phố Vị Thanh (cũ)`, note: `Bổ sung theo QĐ 3867/QĐ-UBND ngày 03/8/2026 (Đợt 2)` },
+
+      // VI. Thương mại (3 dự án)
+      { id: 72, stt: `1`, sector: `THUONG_MAI`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Trung tâm logistics hàng không gắn với Cảng hàng không quốc tế Cần Thơ`, loc: `Phường Long Tuyền và Phường Thới An Đông, Thành phố Cần Thơ`, scope: `Diện tích: 100 ha\nMục tiêu: Tạo cơ sở cho ngành logistics hàng không phát triển, thúc đẩy hoạt động vận chuyển hàng hóa bằng đường hàng không và hoạt động xuất nhập khẩu, trung chuyển hàng hóa của thành phố Cần Thơ và của cả khu vực Tây Nam Bộ. Là khu hậu cần cho vận tải hàng không của thành phố Cần Thơ và vùng ĐBSCL. Phát huy hiệu quả Cảng Hàng không Quốc tế Cần Thơ, làm tăng khả năng mở rộng các tuyến bay mới, tăng công suất vận chuyển hành khách và hàng hóa.`, legal: `- Quyết định số 648/QĐ-TTg ngày 07/6/2023 của Thủ tướng Chính phủ về việc phê duyệt quy hoạch tổng thể phát triển hệ thống cảng hàng không, sân bay toàn quốc thời kỳ 2021 - 2030, tầm nhìn đến năm 2050\n- ${LEGAL_293}`, note: `Sở Công Thương đang xây dựng thông tin dự án để tổ chức đấu thầu lựa chọn nhà đầu tư` },
+      { id: 73, stt: `2`, sector: `THUONG_MAI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị nghỉ dưỡng thương mại dịch vụ Trường Xuân`, loc: `Xã Trường Xuân, Thành phố Cần Thơ`, scope: `Diện tích: 574 ha\nMục tiêu: Hình thành khu đô thị hiện đại kết hợp khu thương mại – dịch vụ và sân golf, tạo không gian sống chất lượng cao gắn với các tiện ích đồng bộ. Khai thác hiệu quả quỹ đất, phát triển các hoạt động thương mại, du lịch, nghỉ dưỡng và thể thao. Góp phần thu hút đầu tư, thúc đẩy phát triển kinh tế – xã hội và nâng cao diện mạo đô thị của địa phương`, legal: `Phù hợp định hướng quy hoạch tại Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050 (phụ lục XVIII).`, note: `Sở Nông nghiệp và Môi trường tham mưu trình UBND trình HĐND thông qua danh mục các khu đất thực hiện đấu thầu dự án có sử dụng đất trên địa bàn thành phố` },
+      { id: 74, stt: `3`, sector: `THUONG_MAI`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu đô thị nghỉ dưỡng thương mại dịch vụ Tân Phước Hưng`, loc: `Xã Tân Phước Hưng, Thành phố Cần Thơ`, scope: `Diện tích: 220 ha\nMục tiêu: Hình thành khu đô thị hiện đại kết hợp khu thương mại – dịch vụ và sân golf, tạo không gian sống chất lượng cao gắn với các tiện ích đồng bộ. Khai thác hiệu quả quỹ đất, phát triển các hoạt động thương mại, du lịch, nghỉ dưỡng và thể thao. Góp phần thu hút đầu tư, thúc đẩy phát triển kinh tế – xã hội và nâng cao diện mạo đô thị của địa phương`, legal: `Phù hợp định hướng quy hoạch tại Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050 (phụ lục XVIII).`, note: `Sở Nông nghiệp và Môi trường tham mưu trình UBND trình HĐND thông qua danh mục các khu đất thực hiện đấu thầu dự án có sử dụng đất trên địa bàn thành phố` },
+
+      // VII. Giáo dục (1 dự án)
+      { id: 75, stt: `1`, sector: `GIAO_DUC`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án cơ sở giáo dục đào tạo`, loc: `Quốc lộ 60, Phường Sóc Trăng, Thành phố Cần Thơ`, scope: `Diện tích: Khoảng 21,1 ha (đất nhà nước quản lý)\nMục tiêu: Xây dựng cơ sở giáo dục đào tạo trong nước/quốc tế hoặc đa cấp`, legal: `- Đã được đưa ra khỏi phương án sắp xếp lại, xử lý nhà, đất cấp tỉnh theo Quyết định số 2552/QĐ-UBND ngày 16/10/2023 của UBND tỉnh Sóc Trăng\n- Phù hợp Quyết định số 2789/QĐ-UBND, ngày 22/10/2018 của UBND tỉnh Sóc Trăng (cũ) về việc phê duyệt đồ án Điều chỉnh quy hoạch chung xây dựng thành phố Sóc Trăng, tỉnh Sóc Trăng đến năm 2035, tầm nhìn đến năm 2050.\n- Phù hợp Quyết định số 1764/QĐ-UBND ngày 29/8/2024 của UBND thành phố Sóc Trăng (cũ) về việc phê duyệt quy hoạch phân khu số 5F, phường 5, thành phố Sóc Trăng, tỉnh Sóc Trăng, tỷ lệ 1/2.000.\n- Quyết định phê duyệt quyền sử dụng đất đối với 05 ha đất thuộc thửa đất số 734, tờ bản đồ số 43, tại Quốc lộ 60, phường Sóc Trăng, thành phố Cần Thơ để thực hiện dự án xây dựng cơ sở giáo dục và đào tạo (Quyết định số 4446/QĐ-UBND ngày 26/8/2026)`, note: `- Sở Nông nghiệp và Môi trường chủ trì xây dựng Danh mục các khu đất thực hiện đấu giá trình cơ quan có thẩm quyền phê duyệt\n- UBND phường Sóc Trăng chủ trì xây dựng Phương án đấu giá trình cơ quan có thẩm quyền phê duyệt` },
+
+      // VIII. Kinh tế (2 dự án: 1 đợt 1 + 1 đợt 2)
+      { id: 76, stt: `1`, sector: `KINH_TE`, batch: `Đợt 1 (QĐ 2509)`, name: `Khu Kinh tế Trần Đề`, loc: `Xã Vĩnh Hải, Liêu Tú, Lịch Hội Thượng, Trần Đề, Tài Văn, Tân Thạnh, Đại Ngãi, Trường Khánh, Long Phú và phường Khánh Hòa (Thành phố Cần Thơ)`, scope: `Diện tích: Trên 40.000 ha, tại khu vực ven biển, lấn biển\nMục tiêu: hình thành khu kinh tế tổng hợp đa ngành, đa lĩnh vực, có hạ tầng kỹ thuật và hạ tầng xã hội đồng bộ, hiện đại, gắn với bảo vệ môi trường và đảm bảo quốc phòng, an ninh. Đóng vai trò là cực tăng trưởng, đầu tàu phát triển phía Đông Nam thành phố Cần Thơ và vùng Đồng bằng sông Cửu Long, là đầu mối giao thương hàng hải quốc tế thông qua Cảng biển Trần Đề; là trung tâm thí điểm chuyển đổi số, chuyển đổi xanh, sản xuất tiên tiến, đào tạo nguồn nhân lực chất lượng cao; đồng thời là điểm đến du lịch sinh thái, nghỉ dưỡng, vui chơi giải trí gắn với kinh tế biển`, legal: `- ${LEGAL_3639_KCN}`, note: `` },
+      { id: 77, stt: `2 (Đợt 2: 1)`, sector: `KINH_TE`, batch: `Đợt 2 (QĐ 3867)`, name: `Dự án Xây dựng khu Công nghệ số Hậu Giang`, loc: `Số 198, đường 19/8, Phường Vị Tân, Thành phố Cần Thơ`, scope: `Diện tích: Khoảng 28,3ha\nMục tiêu: mời gọi nhà đầu tư thứ cấp trong khu, hình thành hệ sinh thái đổi mới sáng tạo, khởi nghiệp số của vùng Đồng bằng sông Cửu Long, là nơi tập trung doanh nghiệp công nghệ, trung tâm nghiên cứu, viện - trường, vườn ươm công nghệ; thúc đẩy chuyển giao công nghệ, phát triển sản phẩm tự chủ về công nghệ và sản xuất trong nước`, legal: `- Quyết định số 3639/QĐ-UBND ngày 31/12/2025 của Ủy ban nhân dân thành phố Cần Thơ về việc phê duyệt điều chỉnh Quy hoạch thành phố Cần Thơ thời kỳ 2021 - 2030, tầm nhìn đến năm 2050.\n- Quyết định số 2284/QĐ-UBND ngày 10/6/2022 của UBND thành phố Vị Thanh (cũ) phê duyệt tổng mặt bằng dự án Trung tâm ươm tạo công nghệ và hỗ trợ đổi mới sáng tạo;\n- Quyết định số 5277/QĐ-UBND ngày 08/12/2023 của UBND thành phố Vị Thanh (cũ) phê duyệt đồ án Quy hoạch chi tiết xây dựng Khu công nghệ số tỉnh Hậu Giang - cơ sở 2`, note: `Bổ sung theo QĐ 3867/QĐ-UBND ngày 03/8/2026 (Đợt 2)` },
+
+      // IX. Du lịch (6 dự án: 5 đợt 1 + 1 đợt 2)
+      { id: 78, stt: `1`, sector: `DU_LICH`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu du lịch sinh thái tại Khu bảo tồn thiên nhiên Lung Ngọc Hoàng`, loc: `Xã Phương Bình, Thành phố Cần Thơ`, scope: `Diện tích: Khoảng 2.800 ha\nMục tiêu: Làm cơ sở để các tổ chức, cá nhân có nhu cầu thuê môi trường rừng của Khu bảo tồn thiên nhiên Lung Ngọc Hoàng lập dự án đầu tư du lịch sinh thái kết hợp bảo vệ, phát triển rừng và bảo tồn tài nguyên thiên nhiên đảm bảo phù hợp các quy định của pháp luật.`, legal: `${LEGAL_3639_DULICH}`, note: `- Sở Nông nghiệp và Môi trường chủ trì, phối hợp với các sở, ngành và địa phương liên quan nghiên cứu, rà soát các quy định pháp luật hiện hành; trên cơ sở đó tham mưu, đề xuất phương án phù hợp để kêu gọi đầu tư thực hiện Dự án Khu Du lịch sinh thái Khu Bảo tồn thiên nhiên Lung Ngọc Hoàng, bảo đảm tuân thủ đầy đủ các quy định của pháp luật.\n- UBND xã Hiệp Hưng và xã Phương Bình rà soát, điều chỉnh quy hoạch của địa phương, bảo đảm đồng bộ, thống nhất với quy hoạch du lịch tại Khu bảo tồn thiên nhiên Lung Ngọc Hoàng.` },
+      { id: 79, stt: `2`, sector: `DU_LICH`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu du lịch Ốc đảo Vàm Hồ`, loc: `Ấp Vàm Hồ A, Xã Cù Lao Dung, Thành phố Cần Thơ`, scope: `Diện tích: Dự kiến 250-300 ha (Đất rừng phòng hộ)\nMục tiêu: Dự án khu du lịch sinh thái, nghỉ dưỡng kết hợp vui chơi giải trí, thể thao`, legal: `- ${LEGAL_3422_CLD}\n- ${LEGAL_3639_DULICH}`, note: `${NOTE_PHUONG_AN_RUNG}` },
+      { id: 80, stt: `3`, sector: `DU_LICH`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Các khu du lịch nghỉ dưỡng ven biển giáp rừng ngập mặn`, loc: `Ấp Vàm Hồ, Vàm Hồ A, Võ Thành Văn, An Nghiệp A, An Quới, Xã Cù Lao Dung, Thành phố Cần Thơ`, scope: `Diện tích: 1.800 ha (Đất rừng phòng hộ)\nMục tiêu: Là các khu du lịch kết hợp đô thị ven biển; khu chức năng dịch vụ tổng hợp: du lịch nghỉ dưỡng kết hợp vui chơi giải trí hiện đại (casino, công viên nước, trò chơi cảm giác mạnh...), du lịch hội nghị hội thảo...`, legal: `- ${LEGAL_3422_CLD}\n- ${LEGAL_3639_DULICH}`, note: `${NOTE_PHUONG_AN_RUNG}` },
+      { id: 81, stt: `4`, sector: `DU_LICH`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Các khu du lịch sinh thái rừng ngập mặn`, loc: `Ấp Vàm Hồ, Võ Thành Văn, An Quới, Xã Cù Lao Dung, Thành phố Cần Thơ`, scope: `Diện tích: 1.700 ha (Đất rừng phòng hộ và Đất bãi bồi ven biển)\nMục tiêu: Dựa vào tài nguyên rừng ngập mặn để khai thác các hoạt động du lịch dưới tán rừng trên cơ sở giữ gìn và bảo tồn hệ sinh thái rừng ngập mặn theo dự án Khu bảo tồn thiên nhiên rừng ngập mặn Cù Lao Dung`, legal: `- ${LEGAL_3422_CLD}\n- ${LEGAL_3639_DULICH}`, note: `${NOTE_PHUONG_AN_RUNG}` },
+      { id: 82, stt: `5`, sector: `DU_LICH`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu du lịch sinh thái Đảo Khỉ`, loc: `Ấp Vàm Hồ, Xã Cù Lao Dung, Thành phố Cần Thơ`, scope: `Tổng diện tích: 30 ha\nDiện tích khu đất kêu gọi đầu tư: 19,5 ha (Đất rừng phòng hộ)\nMục tiêu: Du lịch sinh thái dưới tán rừng kết hợp với Khu du lịch Ốc đảo Vàm Hồ, chỉ đầu tư một số công trình lưu trú dưới tán rừng. Tiếp cận Khu du lịch bằng đường thủy. Bố trí một bến du thuyền tại Đảo Khỉ ở vị trí cửa sông Cồn Tròn`, legal: `- ${LEGAL_3422_CLD}\n- ${LEGAL_3639_DULICH}`, note: `${NOTE_PHUONG_AN_RUNG}` },
+      { id: 83, stt: `6 (Đợt 2: 1)`, sector: `DU_LICH`, batch: `Đợt 2 (QĐ 3867)`, name: `Dự án Khu du lịch Hồ Sen (phường VII cũ)`, loc: `Phường Vị Thanh, thành phố Cần Thơ`, scope: `- Diện tích: Khoảng 15 ha\n- Mục tiêu: Xây dựng khu du lịch sinh thái theo hướng hiện đại, gồm khu du lịch – dịch vụ, khu văn hóa thể thao, động vật hoang dã`, legal: `- ${LEGAL_3639_DULICH}\n- Phù hợp Quyết định số 3897/QĐ-UBND ngày 03 tháng 10 năm 2008 của Ủy ban nhân thị xã Vị Thanh về việc phê quy hoạch chi tiết xây dựng tỷ lệ 1/2000 Khu du lịch Hồ Sen, KV1, P7 (nay phường Vị Thanh)`, note: `Bổ sung theo QĐ 3867/QĐ-UBND ngày 03/8/2026 (Đợt 2)` },
+
+      // X. Nông nghiệp công nghệ cao (7 dự án)
+      { id: 84, stt: `1`, sector: `NONG_NGHIEP`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu nông nghiệp ứng dụng công nghệ cao Cần Thơ`, loc: `Ấp 8, Xã Thới Hưng, Thành phố Cần Thơ`, scope: `Diện tích: 244 ha\nMục tiêu: ${MUCTIEU_NONGNGHIEP_MAU}`, legal: `- Quyết định số 575/QĐ-TTg ngày 04/5/2015 của Thủ tướng Chính phủ về việc phê duyệt Quy hoạch tổng thể khu và vùng nông nghiệp ứng dụng công nghệ cao đến năm 2020, định hướng đến năm 2030\n- ${LEGAL_3639_NONGNGHIEP}`, note: `${NOTE_DAU_THAU_NNMT}` },
+      { id: 85, stt: `2`, sector: `NONG_NGHIEP`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu nông nghiệp ứng dụng công nghệ cao Xã Trường Xuân`, loc: `Xã Trường Xuân, Thành phố Cần Thơ`, scope: `Diện tích: 120 ha\nMục tiêu: ${MUCTIEU_NONGNGHIEP_MAU}`, legal: `${LEGAL_3639_NONGNGHIEP}`, note: `${NOTE_DAU_THAU_NNMT}` },
+      { id: 86, stt: `3`, sector: `NONG_NGHIEP`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu nông nghiệp ứng dụng công nghệ cao Xã Thạnh Tiến (cũ)`, loc: `Ấp Phụng Thạnh, Xã Thạnh Quới, Thành phố Cần Thơ`, scope: `Diện tích: 64,46 ha\nMục tiêu: ${MUCTIEU_NONGNGHIEP_MAU}`, legal: `${LEGAL_3639_NONGNGHIEP}`, note: `${NOTE_DAU_THAU_NNMT}` },
+      { id: 87, stt: `4`, sector: `NONG_NGHIEP`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu nông nghiệp ứng dụng công nghệ cao Xã Đông Thuận`, loc: `Xã Đông Thuận, Thành phố Cần Thơ`, scope: `Diện tích: 120 ha\nMục tiêu: ${MUCTIEU_NONGNGHIEP_MAU}`, legal: `${LEGAL_3639_NONGNGHIEP}`, note: `${NOTE_DAU_THAU_NNMT}` },
+      { id: 88, stt: `5`, sector: `NONG_NGHIEP`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu nông nghiệp ứng dụng công nghệ cao Xã Thạnh Lợi (cũ)`, loc: `Xã Thạnh An, Thành phố Cần Thơ`, scope: `Diện tích: 459 ha\nMục tiêu: ${MUCTIEU_NONGNGHIEP_MAU}`, legal: `${LEGAL_3639_NONGNGHIEP}`, note: `${NOTE_DAU_THAU_NNMT}` },
+      { id: 89, stt: `6`, sector: `NONG_NGHIEP`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu nông nghiệp ứng dụng công nghệ cao Xã Thạnh Quới`, loc: `Xã Thạnh Quới, Thành phố Cần Thơ`, scope: `Diện tích: 285 ha\nMục tiêu: ${MUCTIEU_NONGNGHIEP_MAU}`, legal: `${LEGAL_3639_NONGNGHIEP}`, note: `${NOTE_DAU_THAU_NNMT}` },
+      { id: 90, stt: `7`, sector: `NONG_NGHIEP`, batch: `Đợt 1 (QĐ 2509)`, name: `Dự án Khu nông nghiệp ứng dụng công nghệ cao Xã Thới Đông (cũ)`, loc: `Xã Cờ Đỏ, Thành phố Cần Thơ`, scope: `Diện tích: 373 ha\nMục tiêu: ${MUCTIEU_NONGNGHIEP_MAU}`, legal: `${LEGAL_3639_NONGNGHIEP}`, note: `${NOTE_DAU_THAU_NNMT}` }
+    ];
+
+    const appState = {
+      theme: `light`,
+      sector: `ALL`,
+      batch: `ALL`,
+      search: ``,
+      viewMode: `both`,
+      page: 1,
+      pageSize: 12,
+      showAll: false,
+      shortlist: [],
+      draft: { name: ``, org: ``, email: ``, phone: ``, project: ``, message: `` }
+    };
+
+    function getSectorLabel(sectorId) {
+      const found = SECTORS.find(s => s.id === sectorId);
+      return found ? found.label : sectorId;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function getFilteredProjects() {
+      const q = appState.search.trim().toLowerCase();
+      return PROJECTS.filter(p => {
+        if (appState.sector !== `ALL` && p.sector !== appState.sector) return false;
+        if (appState.batch !== `ALL` && p.batch !== appState.batch) return false;
+        if (q) {
+          const hay = `${p.name} ${p.loc} ${p.scope} ${p.legal} ${p.note} ${getSectorLabel(p.sector)}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSectorBars() {
+      const container = document.getElementById(`sector-bars`);
+      if (!container) return;
+      const maxCount = Math.max(...SECTORS.map(s => s.count));
+      container.innerHTML = SECTORS.map(s => {
+        const pct = Math.round((s.count / maxCount) * 100);
+        const activeClass = appState.sector === s.id ? ` is-active` : ``;
+        return `<div class="sector-bar-row${activeClass}" role="button" tabindex="0" onclick="toggleSectorFilter('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSectorFilter('${s.id}')}">
+          <div class="sector-bar-name">${escapeHtml(s.label)}</div>
+          <div class="sector-bar-track"><div class="sector-bar-fill" style="width:${pct}%"></div></div>
+          <div class="sector-bar-count">${String(s.count).padStart(2, `0`)} dự án</div>
+        </div>`;
+      }).join(``);
+    }
+
+    function populateDropdowns() {
+      const sectorSel = document.getElementById(`sector-select`);
+      if (sectorSel) {
+        SECTORS.forEach(s => {
+          const opt = document.createElement(`option`);
+          opt.value = s.id;
+          opt.textContent = `${s.label} (${String(s.count).padStart(2, `0`)} dự án)`;
+          sectorSel.appendChild(opt);
+        });
+      }
+      const projSel = document.getElementById(`inv-project`);
+      if (projSel) {
+        PROJECTS.forEach(p => {
+          const opt = document.createElement(`option`);
+          opt.value = p.name;
+          opt.textContent = `[${p.batch}] ${p.name} — ${p.loc}`;
+          projSel.appendChild(opt);
+        });
+      }
+    }
+
+    function renderProjects() {
+      const filtered = getFilteredProjects();
+      const counter = document.getElementById(`result-counter`);
+      if (counter) {
+        counter.textContent = `Đang hiển thị ${filtered.length} / ${PROJECTS.length} dự án`;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / appState.pageSize));
+      if (appState.page > totalPages) appState.page = totalPages;
+
+      const slice = appState.showAll
+        ? filtered
+        : filtered.slice((appState.page - 1) * appState.pageSize, appState.page * appState.pageSize);
+
+      const cardsGrid = document.getElementById(`project-cards-grid`);
+      if (cardsGrid) {
+        if (slice.length === 0) {
+          cardsGrid.innerHTML = `<div class="panel-box" style="grid-column:1/-1;"><p style="margin:0;">Không tìm thấy dự án nào khớp điều kiện lọc hiện tại. Vui lòng thử từ khóa khác hoặc nhấn <strong>"Đặt lại"</strong>.</p></div>`;
+        } else {
+          cardsGrid.innerHTML = slice.map(p => {
+            const isSaved = appState.shortlist.includes(p.id);
+            const batchClass = p.batch.includes(`Đợt 2`) ? `tag tag-batch-2` : `tag`;
+            return `<article class="project-card">
+              <div>
+                <div class="card-top-badges">
+                  <span class="tag">${escapeHtml(getSectorLabel(p.sector))}</span>
+                  <span class="${batchClass}">STT ${escapeHtml(p.stt)} • ${escapeHtml(p.batch)}</span>
+                </div>
+                <h3 class="project-title" style="margin-top:var(--space-sm);">${escapeHtml(p.name)}</h3>
+                <div class="project-location" style="margin-top:var(--space-xs);">
+                  <i data-lucide="map-pin" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;"></i>
+                  <span>${escapeHtml(p.loc)}</span>
+                </div>
+                <div class="project-block" style="margin-top:var(--space-sm);">
+                  <span class="project-block-label">Mục tiêu, quy mô &amp; thông tin liên quan</span>
+                  ${escapeHtml(p.scope)}
+                </div>
+                <div class="project-block" style="margin-top:var(--space-sm);">
+                  <span class="project-block-label">Cơ sở pháp lý dự án</span>
+                  ${escapeHtml(p.legal)}
+                </div>
+                ${p.note ? `<div class="project-block" style="margin-top:var(--space-sm);"><span class="project-block-label">Ghi chú</span>${escapeHtml(p.note)}</div>` : ``}
+              </div>
+              <div class="project-card-actions">
+                <button type="button" class="btn ${isSaved ? `btn-primary` : `btn-secondary`} btn-sm" onclick="toggleShortlist(${p.id})">
+                  <i data-lucide="bookmark" aria-hidden="true"></i>
+                  <span>${isSaved ? `Đã đánh dấu` : `Quan tâm`}</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="inquireProject(${p.id})">
+                  <i data-lucide="mail" aria-hidden="true"></i>
+                  <span>Đăng ký tư vấn</span>
+                </button>
+              </div>
+            </article>`;
+          }).join(``);
+        }
+      }
+
+      const tbody = document.getElementById(`project-table-body`);
+      if (tbody) {
+        if (slice.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6">Không có dự án phù hợp với bộ lọc hiện tại.</td></tr>`;
+        } else {
+          tbody.innerHTML = slice.map(p => {
+            const isSaved = appState.shortlist.includes(p.id);
+            return `<tr class="${isSaved ? `is-saved` : ``}">
+              <td class="col-stt">STT ${escapeHtml(p.stt)}\n<span style="font-weight:400;color:var(--secondary);">${escapeHtml(p.batch)}</span></td>
+              <td class="col-name">${escapeHtml(p.name)}\n<span style="font-weight:400;font-size:0.82rem;color:var(--on-surface-variant);">${escapeHtml(getSectorLabel(p.sector))}</span></td>
+              <td class="col-loc">${escapeHtml(p.loc)}</td>
+              <td class="col-scope">${escapeHtml(p.scope)}</td>
+              <td class="col-legal">${escapeHtml(p.legal)}</td>
+              <td class="col-note">${p.note ? escapeHtml(p.note) + `\n\n` : ``}<button type="button" class="btn ${isSaved ? `btn-primary` : `btn-secondary`} btn-sm no-print" onclick="toggleShortlist(${p.id})">${isSaved ? `Đã lưu` : `Quan tâm`}</button></td>
+            </tr>`;
+          }).join(``);
+        }
+      }
+
+      const pageInfo = document.getElementById(`pagination-info`);
+      const prevBtn = document.getElementById(`btn-prev-page`);
+      const nextBtn = document.getElementById(`btn-next-page`);
+      const showAllBtn = document.getElementById(`btn-show-all`);
+      if (pageInfo) {
+        if (filtered.length === 0) {
+          pageInfo.textContent = `0 dự án`;
+        } else if (appState.showAll) {
+          pageInfo.textContent = `Đang hiển thị toàn bộ ${filtered.length} dự án`;
+        } else {
+          const start = (appState.page - 1) * appState.pageSize + 1;
+          const end = Math.min(filtered.length, appState.page * appState.pageSize);
+          pageInfo.textContent = `Hiển thị từ ${start} đến ${end} trong tổng số ${filtered.length} dự án (Trang ${appState.page}/${totalPages})`;
+        }
+      }
+      if (prevBtn) prevBtn.disabled = appState.showAll || appState.page <= 1;
+      if (nextBtn) nextBtn.disabled = appState.showAll || appState.page >= totalPages;
+      if (showAllBtn) showAllBtn.textContent = appState.showAll ? `Thu gọn theo trang (12/trang)` : `Hiển thị toàn bộ (${filtered.length} dự án)`;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function applyFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      const sectorEl = document.getElementById(`sector-select`);
+      const batchEl = document.getElementById(`batch-select`);
+      appState.search = searchEl ? searchEl.value : ``;
+      appState.sector = sectorEl ? sectorEl.value : `ALL`;
+      appState.batch = batchEl ? batchEl.value : `ALL`;
+      appState.page = 1;
+      renderSectorBars();
+      renderProjects();
+      persistState();
+    }
+
+    function toggleSectorFilter(sectorId) {
+      appState.sector = appState.sector === sectorId ? `ALL` : sectorId;
+      const sectorEl = document.getElementById(`sector-select`);
+      if (sectorEl) sectorEl.value = appState.sector;
+      appState.page = 1;
+      renderSectorBars();
+      renderProjects();
+      persistState();
+    }
+
+    function resetFilters() {
+      appState.search = ``;
+      appState.sector = `ALL`;
+      appState.batch = `ALL`;
+      appState.page = 1;
+      appState.showAll = false;
+      const searchEl = document.getElementById(`search-input`);
+      const sectorEl = document.getElementById(`sector-select`);
+      const batchEl = document.getElementById(`batch-select`);
+      if (searchEl) searchEl.value = ``;
+      if (sectorEl) sectorEl.value = `ALL`;
+      if (batchEl) batchEl.value = `ALL`;
+      renderSectorBars();
+      renderProjects();
+      persistState();
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      const cardsEl = document.getElementById(`cards-container`);
+      const tableEl = document.getElementById(`table-container`);
+      if (cardsEl) cardsEl.classList.toggle(`hidden`, mode === `table`);
+      if (tableEl) tableEl.classList.toggle(`hidden`, mode === `cards`);
+
+      [`both`, `cards`, `table`].forEach(m => {
+        const b = document.getElementById(`btn-view-${m}`);
+        if (b) {
+          b.classList.toggle(`btn-primary`, m === mode);
+          b.classList.toggle(`btn-ghost`, m !== mode);
+        }
+      });
+      persistState();
+    }
+
+    function changePage(delta) {
+      appState.page = Math.max(1, appState.page + delta);
+      renderProjects();
+      const el = document.getElementById(`danh-muc`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function toggleShowAll() {
+      appState.showAll = !appState.showAll;
+      appState.page = 1;
+      renderProjects();
+    }
+
+    function toggleShortlist(id) {
+      const idx = appState.shortlist.indexOf(id);
+      if (idx === -1) {
+        appState.shortlist.push(id);
+      } else {
+        appState.shortlist.splice(idx, 1);
+      }
+      renderShortlist();
+      renderProjects();
+      persistState();
+    }
+
+    function renderShortlist() {
+      const listEl = document.getElementById(`shortlist-list`);
+      const countEl = document.getElementById(`shortlist-count`);
+      const emptyEl = document.getElementById(`shortlist-empty-msg`);
+      if (countEl) countEl.textContent = String(appState.shortlist.length);
+      if (emptyEl) emptyEl.classList.toggle(`hidden`, appState.shortlist.length > 0);
+      if (!listEl) return;
+
+      listEl.innerHTML = appState.shortlist.map(id => {
+        const p = PROJECTS.find(item => item.id === id);
+        if (!p) return ``;
+        return `<li class="shortlist-item">
+          <span><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.loc)})</span>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="toggleShortlist(${p.id})" aria-label="Bỏ đánh dấu">Bỏ</button>
+        </li>`;
+      }).join(``);
+    }
+
+    function clearShortlist(btn) {
+      if (appState.shortlist.length === 0) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lại để xác nhận xóa`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Xóa danh sách`;
+      }
+      appState.shortlist = [];
+      renderShortlist();
+      renderProjects();
+      persistState();
+    }
+
+    function inquireProject(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      const sel = document.getElementById(`inv-project`);
+      if (p && sel) {
+        sel.value = p.name;
+        saveDraftState();
+      }
+      const formSec = document.getElementById(`lien-he`);
+      if (formSec) formSec.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `light` ? `dark` : `light`;
+      applyTheme();
+      persistState();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const lbl = document.getElementById(`theme-label`);
+      if (lbl) lbl.textContent = appState.theme === `light` ? `Giao diện tối` : `Giao diện sáng`;
+    }
+
+    function saveDraftState() {
+      const nameEl = document.getElementById(`inv-name`);
+      const orgEl = document.getElementById(`inv-org`);
+      const emailEl = document.getElementById(`inv-email`);
+      const phoneEl = document.getElementById(`inv-phone`);
+      const projEl = document.getElementById(`inv-project`);
+      const msgEl = document.getElementById(`inv-message`);
+      appState.draft = {
+        name: nameEl ? nameEl.value : ``,
+        org: orgEl ? orgEl.value : ``,
+        email: emailEl ? emailEl.value : ``,
+        phone: phoneEl ? phoneEl.value : ``,
+        project: projEl ? projEl.value : ``,
+        message: msgEl ? msgEl.value : ``
+      };
+      persistState();
+    }
+
+    function restoreDraftInputs() {
+      const d = appState.draft || {};
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el && typeof v === `string`) el.value = v; };
+      setVal(`inv-name`, d.name || ``);
+      setVal(`inv-org`, d.org || ``);
+      setVal(`inv-email`, d.email || ``);
+      setVal(`inv-phone`, d.phone || ``);
+      setVal(`inv-project`, d.project || ``);
+      setVal(`inv-message`, d.message || ``);
+    }
+
+    function handleFormSubmit(ev) {
+      ev.preventDefault();
+      saveDraftState();
+      const fb = document.getElementById(`form-feedback`);
+      const d = appState.draft;
+      if (!d.name.trim() || !d.org.trim() || !d.email.trim() || !d.phone.trim() || !d.message.trim()) {
+        if (fb) {
+          fb.className = `form-feedback is-error`;
+          fb.textContent = `Vui lòng điền đầy đủ các trường bắt buộc (*) gồm: Họ tên, Tổ chức/Doanh nghiệp, Email, Số điện thoại và Nội dung đề xuất.`;
+        }
+        return;
+      }
+      if (!d.email.includes(`@`)) {
+        if (fb) {
+          fb.className = `form-feedback is-error`;
+          fb.textContent = `Địa chỉ Email chưa đúng định dạng. Vui lòng kiểm tra lại.`;
+        }
+        return;
+      }
+      if (fb) {
+        fb.className = `form-feedback is-success`;
+        fb.textContent = `Đã ghi nhận thông tin đăng ký quan tâm của ${d.org} (${d.name}). Quý nhà đầu tư có thể in phiếu hoặc xuất danh sách dự án quan tâm gửi về Sở Tài chính thành phố Cần Thơ.`;
+      }
+    }
+
+    function clearFormAndDraft() {
+      appState.draft = { name: ``, org: ``, email: ``, phone: ``, project: ``, message: `` };
+      restoreDraftInputs();
+      const fb = document.getElementById(`form-feedback`);
+      if (fb) { fb.className = `form-feedback`; fb.textContent = ``; }
+      persistState();
+    }
+
+    function buildCsv(items) {
+      const headers = [`STT`, `Đợt`, `Lĩnh vực`, `Tên dự án`, `Địa điểm`, `Mục tiêu, quy mô và thông tin liên quan`, `Cơ sở pháp lý`, `Ghi chú`];
+      const rows = items.map(p => [
+        p.stt, p.batch, getSectorLabel(p.sector), p.name, p.loc, p.scope, p.legal, p.note
+      ].map(cell => `"${String(cell || ``).replace(/"/g, `""`)}"`).join(`,`));
+      return `\uFEFF` + headers.join(`,`) + `\n` + rows.join(`\n`);
+    }
+
+    function exportFilteredCsv() {
+      const items = getFilteredProjects();
+      const csv = buildCsv(items);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `can_tho_du_an_dau_tu_2030.csv`
+        });
+      }
+    }
+
+    function exportShortlistCsv() {
+      const items = PROJECTS.filter(p => appState.shortlist.includes(p.id));
+      if (items.length === 0) return;
+      const csv = buildCsv(items);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `du_an_quan_tam_can_tho.csv`
+        });
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            theme: appState.theme,
+            sector: appState.sector,
+            batch: appState.batch,
+            search: appState.search,
+            viewMode: appState.viewMode,
+            shortlist: appState.shortlist,
+            draft: appState.draft
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function initApp() {
+      populateDropdowns();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+            if (typeof saved.sector === `string`) appState.sector = saved.sector;
+            if (typeof saved.batch === `string`) appState.batch = saved.batch;
+            if (typeof saved.search === `string`) appState.search = saved.search;
+            if (typeof saved.viewMode === `string`) appState.viewMode = saved.viewMode;
+            if (Array.isArray(saved.shortlist)) appState.shortlist = saved.shortlist;
+            if (saved.draft && typeof saved.draft === `object`) appState.draft = saved.draft;
+          }
+        } catch (e) {}
+      }
+
+      const searchEl = document.getElementById(`search-input`);
+      const sectorEl = document.getElementById(`sector-select`);
+      const batchEl = document.getElementById(`batch-select`);
+      if (searchEl) searchEl.value = appState.search;
+      if (sectorEl) sectorEl.value = appState.sector;
+      if (batchEl) batchEl.value = appState.batch;
+
+      applyTheme();
+      restoreDraftInputs();
+      renderSectorBars();
+      renderShortlist();
+      setViewMode(appState.viewMode);
+      renderProjects();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    let prevShowAllBeforePrint = false;
+    window.addEventListener(`beforeprint`, () => {
+      prevShowAllBeforePrint = appState.showAll;
+      if (!appState.showAll) {
+        appState.showAll = true;
+        renderProjects();
+      }
+    });
+    window.addEventListener(`afterprint`, () => {
+      if (appState.showAll !== prevShowAllBeforePrint) {
+        appState.showAll = prevShowAllBeforePrint;
+        renderProjects();
+      }
+    });
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
